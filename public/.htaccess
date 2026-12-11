@@ -5,6 +5,8 @@ RewriteRule ^products/modular-operation-theatre/hospital-modular-ot/?$ /products
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^unicaremedicalsolutions\.com$ [NC]
 RewriteRule ^(.*)$ https://www.unicaremedicalsolutions.com/$1 [L,R=301]
+# BEGIN dashboard redirects (generated at build; edit them in the admin dashboard)
+# END dashboard redirects
 RewriteRule ^(blog|reset-password|projects)(/.*)?$ / [L,R=301]
 # Admin dashboard: one client-rendered shell answers every /admin deep link.
 RewriteCond %{REQUEST_URI} !^/admin/index\.html$

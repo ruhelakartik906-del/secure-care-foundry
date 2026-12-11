@@ -64,6 +64,13 @@
       "when": 1796980184504,
       "tag": "0008_cms_step2",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796982324612,
+      "tag": "0009_media_public_read_and_owner_check",
+      "breakpoints": true
     }
   ]
 }
