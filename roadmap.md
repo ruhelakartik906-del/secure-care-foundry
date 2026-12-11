@@ -1,7 +1,9 @@
 # Revision roadmap
 
 - [x] Admin step 1: /admin shell with sign-in, owner-only setup, password reset, role guard, dashboard and enquiries (filters, drawer, notes, CSV, soft delete, activity log); enquiry forms also save to the enquiries table. Public HTML compared page by page against the previous build: identical apart from script preload file names.
-- [ ] Admin later steps: Blogs, Pages, Products, Locations, Media, Testimonials, Settings, Redirects, Users (staff invites must extend the sign-up restriction trigger). Waiting for the user's next step.
+- [ ] Dec 11: insert the 4 real past enquiries supplied by the owner (Mr. Ajay, Ram Prasad, Eldho George, Sarvesh Verma) into enquiries; real leads, never delete in test cleanup; confirm visible in /admin/enquiries.
+- [ ] Admin step 2 finish: setup page, all sections wired, one-time import, end-to-end test, build comparison.
+- [ ] (superseded by step 2) Admin later steps: Blogs, Pages, Products, Locations, Media, Testimonials, Settings, Redirects, Users (staff invites must extend the sign-up restriction trigger). Waiting for the user's next step.
 - [ ] Password-reset and confirmation emails on the live domain are untested; needs the owner to create the account at /admin/setup after deployment.
 
 - [x] Nov 5 brief: expanded About, seven OT variants, four planning pages and two hubs; unique sections on 48 locality pages; explicit project/photo/delivery/company TODOs; public email and two address entities; two 1200+ word blogs and product connections. All 124 available paths checked for hydration/runtime errors, one H1, photos and FAQ agreement; no errors reproduced. Existing titles/design/LAF retained; missing company facts remain pending company supply.
