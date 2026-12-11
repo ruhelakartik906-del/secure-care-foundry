@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/site/common";
+import { PageHero, Faqs, faqSchema } from "@/components/site/common";
 import { Button } from "@/components/ui/button";
 import { findBlog, sectionId } from "@/data/blogs";
 import { products } from "@/data/products";
@@ -33,6 +33,7 @@ export const Route = createFileRoute("/blogs/$slug")({
           publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absUrl("/images/unicare-logo.webp") } },
           ...(blog.image ? { image: absUrl(blog.image) } : {}),
         }) },
+        ...(blog.faqs?.length ? [faqSchema(blog.faqs)] : []),
       ],
     };
   },
@@ -40,6 +41,15 @@ export const Route = createFileRoute("/blogs/$slug")({
   errorComponent: () => <section className="site-wrap py-16"><h1 className="text-3xl font-bold">Article unavailable</h1></section>,
   notFoundComponent: () => <section className="site-wrap py-16"><h1 className="text-3xl font-bold">Article not found</h1><p className="mt-4 text-muted-foreground">This article is not available.</p><Button asChild variant="outline" className="mt-6"><Link to="/blogs"><ArrowLeft className="h-4 w-4" />All blogs</Link></Button></section>,
 });
+
+/** Renders [anchor](/path) markers in blog text as same-site links. */
+function Rich({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[^)]*\))/g);
+  return <>{parts.map((part, i) => {
+    const m = /^\[([^\]]+)\]\((\/[^)]*)\)$/.exec(part);
+    return m ? <a key={i} href={m[2]} className="text-brand-blue underline">{m[1]}</a> : part;
+  })}</>;
+}
 
 function BlogArticle() {
   const blog = Route.useLoaderData();
@@ -61,9 +71,10 @@ function BlogArticle() {
         </nav>}
         {blog.sections.map((section, index) => <section key={index} className="mt-8">
           {section.heading && <h2 id={sectionId(section.heading)} className="mb-4 scroll-mt-28 text-2xl font-bold text-foreground">{section.heading}</h2>}
-          {section.paragraphs.map((paragraph, i) => <p key={i} className="mb-4 leading-relaxed text-foreground">{paragraph}</p>)}
-          {section.bullets && <ul className="mb-4 list-disc space-y-2 pl-5 leading-relaxed">{section.bullets.map((bullet, i) => <li key={i}>{bullet}</li>)}</ul>}
+          {section.paragraphs.map((paragraph, i) => <p key={i} className="mb-4 leading-relaxed text-foreground"><Rich text={paragraph} /></p>)}
+          {section.bullets && <ul className="mb-4 list-disc space-y-2 pl-5 leading-relaxed">{section.bullets.map((bullet, i) => <li key={i}><Rich text={bullet} /></li>)}</ul>}
         </section>)}
+        {blog.faqs && blog.faqs.length > 0 && <section className="mt-10"><h2 id="faqs" className="mb-4 text-2xl font-bold text-foreground">Frequently asked questions</h2><Faqs faqs={blog.faqs} /></section>}
         {related.length > 0 && <aside aria-labelledby="related-products" className="mt-12 border border-border bg-card p-6">
           <h2 id="related-products" className="text-xl font-bold text-foreground">Related products</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-3">{related.map((p) => <li key={p.slug}>

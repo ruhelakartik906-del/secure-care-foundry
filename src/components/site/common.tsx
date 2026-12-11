@@ -9,17 +9,17 @@ import { useEnquiry } from "./EnquiryDialog";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { cardImageSizes } from "@/lib/responsive-images";
 
-export function ProductCard({ p }: { p: Product }) {
+export function ProductCard({ p, linkText }: { p: Product; linkText?: string }) {
   const { open } = useEnquiry();
   return (
     <article className={`group flex flex-col border bg-card ${p.slug === "modular-operation-theatre" ? "border-brand-blue shadow-sm" : "border-border"}`}>
       <Link to="/products/$slug" params={{ slug: p.slug }} className="block aspect-[4/3] overflow-hidden bg-muted">
-        <ResponsiveImage src={p.image} sizes={cardImageSizes} alt={p.name} loading="lazy" width={800} height={600} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+        <ResponsiveImage src={p.image} sizes={cardImageSizes} alt={linkText ?? p.name} loading="lazy" width={800} height={600} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{p.category}</p>
         <h3 className="mt-1.5 text-lg font-bold text-foreground">
-          <Link to="/products/$slug" params={{ slug: p.slug }} className="hover:text-brand-blue">{p.name}</Link>
+          <Link to="/products/$slug" params={{ slug: p.slug }} className="hover:text-brand-blue">{linkText ?? p.name}</Link>
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.short}</p>
         <p className="mt-4 border-t border-border pt-3 text-sm font-semibold text-foreground">Price: {p.slug === "modular-operation-theatre" ? "Get Project Quote" : priceLabel(p.price)}</p>

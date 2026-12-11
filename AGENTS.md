@@ -42,3 +42,5 @@
 - Editorial expansions live in dedicated static data modules and append to existing company-supplied sections; shared FAQ arrays feed visible content and JSON-LD so new guidance cannot overwrite supplied text or diverge from schema.
 - `PageHero` normalises trailing slashes before the `page-seo` H1 lookup, so prerendered and client paths render the same H1 (prevents React #418).
 - State-page local copy lives in `src/data/state-local.ts` with separate OT and MGPS paragraphs (never shared); city pages (OT and MGPS kinds) merge `src/data/city-local.ts` into `cities`, with `otCities` used wherever links are labelled "Modular OT".
+- Blog text may hold `[anchor](/path)` links and optional `faqs` (visible + FAQPage), so static articles cross-link without HTML in data.
+- Page-specific keyword copy (main OT, Delhi, Ghaziabad) lives in `src/data/modular-ot-keywords.ts`, not in shared templates.

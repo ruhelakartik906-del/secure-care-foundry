@@ -6,7 +6,7 @@ export const modularOtBlogs: Blog[] = [
     slug: "modular-operation-theatre-complete-guide-indian-hospitals",
     title: "Modular Operation Theatre: Complete Guide for Indian Hospitals (2026)",
     metaTitle: "Modular Operation Theatre Guide for Indian Hospitals 2026",
-    excerpt: "A practical 2026 guide to modular operation theatres for Indian hospitals: what they are, components, materials, planning steps, cost factors and NABH readiness.",
+    excerpt: "A practical 2026 guide to modular operation theatres for Indian hospitals: components, materials, planning steps, cost factors and NABH readiness.",
     publishedAt: "2026-11-24",
     updatedAt: "2026-11-24",
     author: "Unicare Medical Solutions Team",
@@ -76,6 +76,22 @@ export const modularOtBlogs: Blog[] = [
         "Leaving medical gas outlets, pendants and electrical points to be added later.",
         "Not planning power backup and voltage protection for sensitive OT equipment.",
         "Skipping documentation and test records at handover.",
+      ] },
+      { heading: "Air handling and laminar air flow", paragraphs: [
+        "Clean air is the heart of an operation theatre. The HVAC system supplies filtered, conditioned air, and the laminar air flow unit above the table delivers that air downwards over the surgical field through HEPA filters, so particles are pushed away from the wound and out through low-level return grilles. The room is kept at a higher pressure than the corridor, which stops unfiltered air from leaking in when a door opens.",
+        "For the panel supplier, this means the ceiling layout, the plenum space above it and the return air risers inside the walls have to be drawn together with the HVAC designer. If the plenum is too shallow or the return paths are blocked by cabinets, the airflow pattern suffers no matter how good the filters are. Ask to see a coordinated ceiling drawing before panels are manufactured.",
+      ] },
+      { heading: "Electrical safety and controls", paragraphs: [
+        "A theatre carries a heavy electrical load: surgical lights, the operating table, anaesthesia and monitoring equipment, imaging devices and the control panel. Hospitals usually plan a dedicated distribution for the OT with backup power, surge protection and, where the design calls for it, an isolated power supply with line isolation monitoring.",
+        "The surgeon control panel brings temperature, humidity, lighting, timers and gas alarms to one place on the wall. Its position should suit how the surgical team works, and its wiring should be accessible for maintenance without opening sealed panels. Our page on the [operation theatre electrical system](/operation-theatre-electrical-system) explains these items in more detail.",
+      ] },
+      { heading: "Zoning around the theatre", paragraphs: [
+        "A modular OT does not work in isolation. The surgical suite is normally divided into zones: a protective zone for reception and changing, a clean zone for pre-operative preparation and recovery, the sterile zone containing the theatres and scrub area, and a disposal zone for used material. Staff, patients, sterile supplies and waste should each have a route that does not cross the others.",
+        "When you plan a new theatre, look at the scrub station, the sterile store, the link to the sterilisation department and the dirty corridor at the same time. Small decisions, such as where the pass box opens or which way the door slides, depend on these routes.",
+      ] },
+      { heading: "Maintenance after handover", paragraphs: [
+        "A theatre performs well only if it is maintained. Filters need periodic checking and replacement, door seals and sliding gear need servicing, panel joints should be inspected, and the control panel and alarms should be tested. Agree a maintenance schedule at handover and decide who is responsible for each item: the hospital's engineering team, the HVAC contractor or the OT supplier under an annual maintenance contract.",
+        "Keep a simple log of cleaning, filter changes, repairs and re-validation tests. It helps the engineering team spot recurring faults and gives assessors evidence that the theatre is being looked after.",
       ] },
       { heading: "Next steps", paragraphs: [
         "If your hospital is planning a new theatre or an upgrade, start by collecting room drawings or measurements, the surgical specialities planned and your expected timeline. With that information a supplier can carry out a site survey and prepare a layout and quotation you can compare fairly.",
@@ -151,6 +167,28 @@ export const modularOtBlogs: Blog[] = [
         "[Modular OT manufacturer in Noida and Greater Noida](/modular-ot-manufacturer-noida)",
         "[Modular OT manufacturer in Faridabad](/modular-ot-manufacturer-faridabad)",
         "[Modular OT manufacturer in Gurgaon](/modular-ot-manufacturer-gurgaon)",
+      ] },
+      { heading: "Materials and finishes to compare", paragraphs: [
+        "Panel material changes both the look and the price of a theatre. The usual options are powder-coated PPGI steel, HPL, stainless steel and glass. Ask each supplier which material they are quoting, the panel thickness, the core, how joints are sealed and how corners are coved. Two quotations that both say modular OT can describe very different rooms.",
+        "Look at the details that are hard to change later: how flush the doors, cabinets and view panels sit with the wall, how the floor meets the wall, and whether outlets and switches are recessed. Seeing a sample panel joint or a finished corner tells you more than a photograph.",
+      ] },
+      { heading: "Site survey: what a serious supplier checks", paragraphs: [
+        "A supplier that quotes without seeing the room is guessing. A proper survey records room dimensions, slab and beam heights, column positions, shafts, existing ducts and pipes, the electrical supply and the route by which panels will enter the building. In older NCR buildings the clear height under beams often decides whether a laminar air flow plenum will fit.",
+        "After the survey you should receive a layout showing panel positions, doors, the laminar air flow unit, pendants, lights, gas outlets, the control panel and storage. Check this drawing with your surgeons and anaesthetists before approving it, because moving items after manufacture costs time and money.",
+      ] },
+      { heading: "Questions to ask on the first call", paragraphs: [
+        "A short list of questions on the first call quickly separates serious suppliers from the rest:",
+      ], bullets: [
+        "Where are your panels manufactured, and can we see samples?",
+        "Will you visit the site before quoting?",
+        "Does your price include doors, laminar air flow, control panel and gas outlets?",
+        "Who coordinates with our HVAC and electrical contractors?",
+        "Which tests do you carry out before handover, and what records do we receive?",
+        "What warranty and maintenance support do you provide in writing?",
+      ] },
+      { heading: "Planning the budget and programme", paragraphs: [
+        "Fix the scope before you fix the budget. Decide which theatres are major and which are minor, whether laminar air flow is needed in each, and which items the hospital will buy directly. Then ask for the quotation to be split by room and by system, so you can adjust one part without re-pricing everything.",
+        "For the programme, separate drawing approval, manufacturing, site readiness, installation and testing. Delays most often come from site readiness, such as incomplete ceiling supports, HVAC ducts or power, rather than from panel manufacture. A supplier who raises these dependencies early is doing you a favour.",
       ] },
       { heading: "A simple comparison checklist", paragraphs: [
         "Before you sign, score each shortlisted supplier on the same points:",
