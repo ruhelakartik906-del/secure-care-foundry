@@ -24,6 +24,7 @@ export type Database = {
           label: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -57,6 +58,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -88,11 +90,11 @@ export type Database = {
           author: string
           canonical_url: string | null
           category: string
-          content: Json
+          content: NonNullable<Json>
           content_html: string | null
           created_at: string
           excerpt: string
-          faqs: Json
+          faqs: NonNullable<Json>
           featured_image_alt: string | null
           featured_image_caption: string | null
           featured_image_description: string | null
@@ -121,15 +123,16 @@ export type Database = {
           twitter_title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
           canonical_url?: string | null
           category?: string
-          content?: Json
+          content?: NonNullable<Json>
           content_html?: string | null
           created_at?: string
           excerpt?: string
-          faqs?: Json
+          faqs?: NonNullable<Json>
           featured_image_alt?: string | null
           featured_image_caption?: string | null
           featured_image_description?: string | null
@@ -162,11 +165,11 @@ export type Database = {
           author?: string
           canonical_url?: string | null
           category?: string
-          content?: Json
+          content?: NonNullable<Json>
           content_html?: string | null
           created_at?: string
           excerpt?: string
-          faqs?: Json
+          faqs?: NonNullable<Json>
           featured_image_alt?: string | null
           featured_image_caption?: string | null
           featured_image_description?: string | null
@@ -201,14 +204,14 @@ export type Database = {
         Row: {
           canonical_path: string | null
           city: string | null
-          content: Json
+          content: NonNullable<Json>
           created_at: string
-          faqs: Json
+          faqs: NonNullable<Json>
           focus_keywords: string[]
           id: string
           image_alt: string | null
           image_url: string | null
-          internal_links: Json
+          internal_links: NonNullable<Json>
           introduction: string
           meta_description: string | null
           noindex: boolean
@@ -225,17 +228,18 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           canonical_path?: string | null
           city?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
-          faqs?: Json
+          faqs?: NonNullable<Json>
           focus_keywords?: string[]
           id?: string
           image_alt?: string | null
           image_url?: string | null
-          internal_links?: Json
+          internal_links?: NonNullable<Json>
           introduction?: string
           meta_description?: string | null
           noindex?: boolean
@@ -255,14 +259,14 @@ export type Database = {
         Update: {
           canonical_path?: string | null
           city?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
-          faqs?: Json
+          faqs?: NonNullable<Json>
           focus_keywords?: string[]
           id?: string
           image_alt?: string | null
           image_url?: string | null
-          internal_links?: Json
+          internal_links?: NonNullable<Json>
           introduction?: string
           meta_description?: string | null
           noindex?: boolean
@@ -283,17 +287,18 @@ export type Database = {
       }
       cms_pages: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           slug: string
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           slug?: string
           updated_at?: string
         }
@@ -301,15 +306,15 @@ export type Database = {
       }
       cms_products: {
         Row: {
-          applications: Json
-          benefits: Json
+          applications: NonNullable<Json>
+          benefits: NonNullable<Json>
           canonical_url: string | null
           category: string
           created_at: string
-          faqs: Json
-          features: Json
+          faqs: NonNullable<Json>
+          features: NonNullable<Json>
           focus_keyword: string | null
-          gallery: Json
+          gallery: NonNullable<Json>
           id: string
           image_alt: string | null
           image_url: string | null
@@ -326,7 +331,7 @@ export type Database = {
           published: boolean
           robots_follow: boolean
           robots_index: boolean
-          schema_data: Json
+          schema_data: NonNullable<Json>
           schema_type: string
           secondary_keywords: string[]
           seo_title: string | null
@@ -334,20 +339,21 @@ export type Database = {
           short_name: string
           slug: string
           sort_order: number
-          specifications: Json
+          specifications: NonNullable<Json>
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          applications?: Json
-          benefits?: Json
+          applications?: NonNullable<Json>
+          benefits?: NonNullable<Json>
           canonical_url?: string | null
           category: string
           created_at?: string
-          faqs?: Json
-          features?: Json
+          faqs?: NonNullable<Json>
+          features?: NonNullable<Json>
           focus_keyword?: string | null
-          gallery?: Json
+          gallery?: NonNullable<Json>
           id?: string
           image_alt?: string | null
           image_url?: string | null
@@ -364,7 +370,7 @@ export type Database = {
           published?: boolean
           robots_follow?: boolean
           robots_index?: boolean
-          schema_data?: Json
+          schema_data?: NonNullable<Json>
           schema_type?: string
           secondary_keywords?: string[]
           seo_title?: string | null
@@ -372,20 +378,20 @@ export type Database = {
           short_name: string
           slug: string
           sort_order?: number
-          specifications?: Json
+          specifications?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
         Update: {
-          applications?: Json
-          benefits?: Json
+          applications?: NonNullable<Json>
+          benefits?: NonNullable<Json>
           canonical_url?: string | null
           category?: string
           created_at?: string
-          faqs?: Json
-          features?: Json
+          faqs?: NonNullable<Json>
+          features?: NonNullable<Json>
           focus_keyword?: string | null
-          gallery?: Json
+          gallery?: NonNullable<Json>
           id?: string
           image_alt?: string | null
           image_url?: string | null
@@ -402,7 +408,7 @@ export type Database = {
           published?: boolean
           robots_follow?: boolean
           robots_index?: boolean
-          schema_data?: Json
+          schema_data?: NonNullable<Json>
           schema_type?: string
           secondary_keywords?: string[]
           seo_title?: string | null
@@ -410,7 +416,7 @@ export type Database = {
           short_name?: string
           slug?: string
           sort_order?: number
-          specifications?: Json
+          specifications?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -439,13 +445,14 @@ export type Database = {
           organization_logo: string | null
           phone: string
           secondary_phone: string
-          social_links: Json
+          social_links: NonNullable<Json>
           updated_at: string
           website_url: string
           whatsapp: string
           working_hours: string
           works_address: string
         }
+        ComputedFields: never
         Insert: {
           bing_verification?: string | null
           company_name?: string
@@ -468,7 +475,7 @@ export type Database = {
           organization_logo?: string | null
           phone: string
           secondary_phone: string
-          social_links?: Json
+          social_links?: NonNullable<Json>
           updated_at?: string
           website_url?: string
           whatsapp: string
@@ -497,7 +504,7 @@ export type Database = {
           organization_logo?: string | null
           phone?: string
           secondary_phone?: string
-          social_links?: Json
+          social_links?: NonNullable<Json>
           updated_at?: string
           website_url?: string
           whatsapp?: string
@@ -522,6 +529,7 @@ export type Database = {
           testimonial_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           client_name: string
@@ -588,6 +596,7 @@ export type Database = {
           utm_term: string | null
           wbraid: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           company?: string | null
@@ -666,6 +675,7 @@ export type Database = {
           to_path: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_created?: boolean
           created_at?: string
@@ -692,6 +702,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
