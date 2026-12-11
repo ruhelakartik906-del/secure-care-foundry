@@ -1,6 +1,6 @@
 // Which editable content documents belong to which public page (admin editors only).
 import { staticPaths } from "@/lib/static-pages";
-import { codeBase, isLockedDoc } from "@/lib/cms/apply";
+import { codeBase } from "@/lib/cms/apply";
 import { products, modularOtOptions } from "@/data/products";
 import { productLongForm, productExtraSections, variantSections } from "@/data/product-long-form";
 import { variantExpansion } from "@/data/variant-expansion";
@@ -54,7 +54,7 @@ export function pageInfo(path: string): PageInfo {
 export const listPages = (): PageInfo[] => staticPaths().filter((path) => !/^\/blogs\/.+/.test(path)).map(pageInfo);
 
 const doc = (key: string, label: string, current: unknown, extra: Partial<Doc> = {}): Doc[] =>
-  current === undefined || current === null || isLockedDoc(key) ? [] : [{ key, label, value: codeBase(key, current), ...extra }];
+  current === undefined || current === null ? [] : [{ key, label, value: codeBase(key, current), ...extra }];
 
 /** Text documents shown in the page editor, in page order. Shared documents are owned by one page only. */
 export function docsFor(path: string): Doc[] {

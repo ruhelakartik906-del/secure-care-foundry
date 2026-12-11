@@ -80,7 +80,8 @@ const siteServer = {
     try {
       const url = new URL(request.url);
       // Retire only the published duplicate; leave preview and production rendering untouched.
-      if (url.hostname === "secure-care-foundry.lovable.app") {
+      // The admin server routes (/api/public/*) stay reachable there for the static live site's dashboard.
+      if (url.hostname === "secure-care-foundry.lovable.app" && !url.pathname.startsWith("/api/public/")) {
         return permanent(`${SITE_ORIGIN}${url.pathname}${url.search}`);
       }
       if (url.pathname.replace(/\/+$/, "") === hospitalOtPath) return permanent(`${hospitalOtDestination}${url.search}`);

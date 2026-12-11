@@ -64,15 +64,25 @@ import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ServicesHospitalProjectConsultingRouteImport } from './routes/services.hospital-project-consulting'
 import { Route as AdminPanelIndexRouteImport } from './routes/admin._panel.index'
+import { Route as AdminPanelActivityRouteImport } from './routes/admin._panel.activity'
 import { Route as AdminPanelCategoriesRouteImport } from './routes/admin._panel.categories'
 import { Route as AdminPanelEnquiriesRouteImport } from './routes/admin._panel.enquiries'
 import { Route as AdminPanelMediaRouteImport } from './routes/admin._panel.media'
+import { Route as AdminPanelRedirectsRouteImport } from './routes/admin._panel.redirects'
+import { Route as AdminPanelSettingsRouteImport } from './routes/admin._panel.settings'
 import { Route as AdminPanelTestimonialsRouteImport } from './routes/admin._panel.testimonials'
+import { Route as AdminPanelUsersRouteImport } from './routes/admin._panel.users'
+import { Route as ApiPublicAdminUsersRouteImport } from './routes/api/public/admin-users'
+import { Route as ApiPublicPublishSiteRouteImport } from './routes/api/public/publish-site'
 import { Route as ProductsModularOperationTheatreVariantRouteImport } from './routes/products.modular-operation-theatre.$variant'
 import { Route as ResourcesComparisonsIndexRouteImport } from './routes/resources.comparisons.index'
 import { Route as ResourcesComparisonsSlugRouteImport } from './routes/resources.comparisons.$slug'
 import { Route as ResourcesComplianceIndexRouteImport } from './routes/resources.compliance.index'
 import { Route as ResourcesComplianceSlugRouteImport } from './routes/resources.compliance.$slug'
+import { Route as AdminPanelBlogsIndexRouteImport } from './routes/admin._panel.blogs.index'
+import { Route as AdminPanelBlogsIdRouteImport } from './routes/admin._panel.blogs.$id'
+import { Route as AdminPanelPagesIndexRouteImport } from './routes/admin._panel.pages.index'
+import { Route as AdminPanelPagesEditRouteImport } from './routes/admin._panel.pages.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -370,6 +380,11 @@ const AdminPanelIndexRoute = AdminPanelIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminPanelRoute,
 } as any)
+const AdminPanelActivityRoute = AdminPanelActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
 const AdminPanelCategoriesRoute = AdminPanelCategoriesRouteImport.update({
   id: '/categories',
   path: '/categories',
@@ -385,10 +400,35 @@ const AdminPanelMediaRoute = AdminPanelMediaRouteImport.update({
   path: '/media',
   getParentRoute: () => AdminPanelRoute,
 } as any)
+const AdminPanelRedirectsRoute = AdminPanelRedirectsRouteImport.update({
+  id: '/redirects',
+  path: '/redirects',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelSettingsRoute = AdminPanelSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
 const AdminPanelTestimonialsRoute = AdminPanelTestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
   getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelUsersRoute = AdminPanelUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const ApiPublicAdminUsersRoute = ApiPublicAdminUsersRouteImport.update({
+  id: '/api/public/admin-users',
+  path: '/api/public/admin-users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPublishSiteRoute = ApiPublicPublishSiteRouteImport.update({
+  id: '/api/public/publish-site',
+  path: '/api/public/publish-site',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsModularOperationTheatreVariantRoute =
   ProductsModularOperationTheatreVariantRouteImport.update({
@@ -418,6 +458,26 @@ const ResourcesComplianceSlugRoute = ResourcesComplianceSlugRouteImport.update({
   id: '/resources/compliance/$slug',
   path: '/resources/compliance/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPanelBlogsIndexRoute = AdminPanelBlogsIndexRouteImport.update({
+  id: '/blogs/',
+  path: '/blogs/',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelBlogsIdRoute = AdminPanelBlogsIdRouteImport.update({
+  id: '/blogs/$id',
+  path: '/blogs/$id',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelPagesIndexRoute = AdminPanelPagesIndexRouteImport.update({
+  id: '/pages/',
+  path: '/pages/',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelPagesEditRoute = AdminPanelPagesEditRouteImport.update({
+  id: '/pages/edit',
+  path: '/pages/edit',
+  getParentRoute: () => AdminPanelRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -474,16 +534,26 @@ export interface FileRoutesByFullPath {
   '/blogs/': typeof BlogsIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
+  '/admin/activity': typeof AdminPanelActivityRoute
   '/admin/categories': typeof AdminPanelCategoriesRoute
   '/admin/enquiries': typeof AdminPanelEnquiriesRoute
   '/admin/media': typeof AdminPanelMediaRoute
+  '/admin/redirects': typeof AdminPanelRedirectsRoute
+  '/admin/settings': typeof AdminPanelSettingsRoute
   '/admin/testimonials': typeof AdminPanelTestimonialsRoute
+  '/admin/users': typeof AdminPanelUsersRoute
+  '/api/public/admin-users': typeof ApiPublicAdminUsersRoute
+  '/api/public/publish-site': typeof ApiPublicPublishSiteRoute
   '/products/modular-operation-theatre/$variant': typeof ProductsModularOperationTheatreVariantRoute
   '/resources/comparisons/$slug': typeof ResourcesComparisonsSlugRoute
   '/resources/compliance/$slug': typeof ResourcesComplianceSlugRoute
   '/admin/': typeof AdminPanelIndexRoute
   '/resources/comparisons/': typeof ResourcesComparisonsIndexRoute
   '/resources/compliance/': typeof ResourcesComplianceIndexRoute
+  '/admin/blogs/$id': typeof AdminPanelBlogsIdRoute
+  '/admin/pages/edit': typeof AdminPanelPagesEditRoute
+  '/admin/blogs/': typeof AdminPanelBlogsIndexRoute
+  '/admin/pages/': typeof AdminPanelPagesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -539,15 +609,25 @@ export interface FileRoutesByTo {
   '/blogs': typeof BlogsIndexRoute
   '/products': typeof ProductsIndexRoute
   '/resources': typeof ResourcesIndexRoute
+  '/admin/activity': typeof AdminPanelActivityRoute
   '/admin/categories': typeof AdminPanelCategoriesRoute
   '/admin/enquiries': typeof AdminPanelEnquiriesRoute
   '/admin/media': typeof AdminPanelMediaRoute
+  '/admin/redirects': typeof AdminPanelRedirectsRoute
+  '/admin/settings': typeof AdminPanelSettingsRoute
   '/admin/testimonials': typeof AdminPanelTestimonialsRoute
+  '/admin/users': typeof AdminPanelUsersRoute
+  '/api/public/admin-users': typeof ApiPublicAdminUsersRoute
+  '/api/public/publish-site': typeof ApiPublicPublishSiteRoute
   '/products/modular-operation-theatre/$variant': typeof ProductsModularOperationTheatreVariantRoute
   '/resources/comparisons/$slug': typeof ResourcesComparisonsSlugRoute
   '/resources/compliance/$slug': typeof ResourcesComplianceSlugRoute
   '/resources/comparisons': typeof ResourcesComparisonsIndexRoute
   '/resources/compliance': typeof ResourcesComplianceIndexRoute
+  '/admin/blogs/$id': typeof AdminPanelBlogsIdRoute
+  '/admin/pages/edit': typeof AdminPanelPagesEditRoute
+  '/admin/blogs': typeof AdminPanelBlogsIndexRoute
+  '/admin/pages': typeof AdminPanelPagesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -605,16 +685,26 @@ export interface FileRoutesById {
   '/blogs/': typeof BlogsIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
+  '/admin/_panel/activity': typeof AdminPanelActivityRoute
   '/admin/_panel/categories': typeof AdminPanelCategoriesRoute
   '/admin/_panel/enquiries': typeof AdminPanelEnquiriesRoute
   '/admin/_panel/media': typeof AdminPanelMediaRoute
+  '/admin/_panel/redirects': typeof AdminPanelRedirectsRoute
+  '/admin/_panel/settings': typeof AdminPanelSettingsRoute
   '/admin/_panel/testimonials': typeof AdminPanelTestimonialsRoute
+  '/admin/_panel/users': typeof AdminPanelUsersRoute
+  '/api/public/admin-users': typeof ApiPublicAdminUsersRoute
+  '/api/public/publish-site': typeof ApiPublicPublishSiteRoute
   '/products/modular-operation-theatre/$variant': typeof ProductsModularOperationTheatreVariantRoute
   '/resources/comparisons/$slug': typeof ResourcesComparisonsSlugRoute
   '/resources/compliance/$slug': typeof ResourcesComplianceSlugRoute
   '/admin/_panel/': typeof AdminPanelIndexRoute
   '/resources/comparisons/': typeof ResourcesComparisonsIndexRoute
   '/resources/compliance/': typeof ResourcesComplianceIndexRoute
+  '/admin/_panel/blogs/$id': typeof AdminPanelBlogsIdRoute
+  '/admin/_panel/pages/edit': typeof AdminPanelPagesEditRoute
+  '/admin/_panel/blogs/': typeof AdminPanelBlogsIndexRoute
+  '/admin/_panel/pages/': typeof AdminPanelPagesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -672,16 +762,26 @@ export interface FileRouteTypes {
     | '/blogs/'
     | '/products/'
     | '/resources/'
+    | '/admin/activity'
     | '/admin/categories'
     | '/admin/enquiries'
     | '/admin/media'
+    | '/admin/redirects'
+    | '/admin/settings'
     | '/admin/testimonials'
+    | '/admin/users'
+    | '/api/public/admin-users'
+    | '/api/public/publish-site'
     | '/products/modular-operation-theatre/$variant'
     | '/resources/comparisons/$slug'
     | '/resources/compliance/$slug'
     | '/admin/'
     | '/resources/comparisons/'
     | '/resources/compliance/'
+    | '/admin/blogs/$id'
+    | '/admin/pages/edit'
+    | '/admin/blogs/'
+    | '/admin/pages/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -737,15 +837,25 @@ export interface FileRouteTypes {
     | '/blogs'
     | '/products'
     | '/resources'
+    | '/admin/activity'
     | '/admin/categories'
     | '/admin/enquiries'
     | '/admin/media'
+    | '/admin/redirects'
+    | '/admin/settings'
     | '/admin/testimonials'
+    | '/admin/users'
+    | '/api/public/admin-users'
+    | '/api/public/publish-site'
     | '/products/modular-operation-theatre/$variant'
     | '/resources/comparisons/$slug'
     | '/resources/compliance/$slug'
     | '/resources/comparisons'
     | '/resources/compliance'
+    | '/admin/blogs/$id'
+    | '/admin/pages/edit'
+    | '/admin/blogs'
+    | '/admin/pages'
   id:
     | '__root__'
     | '/'
@@ -802,16 +912,26 @@ export interface FileRouteTypes {
     | '/blogs/'
     | '/products/'
     | '/resources/'
+    | '/admin/_panel/activity'
     | '/admin/_panel/categories'
     | '/admin/_panel/enquiries'
     | '/admin/_panel/media'
+    | '/admin/_panel/redirects'
+    | '/admin/_panel/settings'
     | '/admin/_panel/testimonials'
+    | '/admin/_panel/users'
+    | '/api/public/admin-users'
+    | '/api/public/publish-site'
     | '/products/modular-operation-theatre/$variant'
     | '/resources/comparisons/$slug'
     | '/resources/compliance/$slug'
     | '/admin/_panel/'
     | '/resources/comparisons/'
     | '/resources/compliance/'
+    | '/admin/_panel/blogs/$id'
+    | '/admin/_panel/pages/edit'
+    | '/admin/_panel/blogs/'
+    | '/admin/_panel/pages/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -865,6 +985,8 @@ export interface RootRouteChildren {
   BlogsIndexRoute: typeof BlogsIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
   ResourcesIndexRoute: typeof ResourcesIndexRoute
+  ApiPublicAdminUsersRoute: typeof ApiPublicAdminUsersRoute
+  ApiPublicPublishSiteRoute: typeof ApiPublicPublishSiteRoute
   ProductsModularOperationTheatreVariantRoute: typeof ProductsModularOperationTheatreVariantRoute
   ResourcesComparisonsSlugRoute: typeof ResourcesComparisonsSlugRoute
   ResourcesComplianceSlugRoute: typeof ResourcesComplianceSlugRoute
@@ -1259,6 +1381,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPanelIndexRouteImport
       parentRoute: typeof AdminPanelRoute
     }
+    '/admin/_panel/activity': {
+      id: '/admin/_panel/activity'
+      path: '/activity'
+      fullPath: '/admin/activity'
+      preLoaderRoute: typeof AdminPanelActivityRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
     '/admin/_panel/categories': {
       id: '/admin/_panel/categories'
       path: '/categories'
@@ -1280,12 +1409,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPanelMediaRouteImport
       parentRoute: typeof AdminPanelRoute
     }
+    '/admin/_panel/redirects': {
+      id: '/admin/_panel/redirects'
+      path: '/redirects'
+      fullPath: '/admin/redirects'
+      preLoaderRoute: typeof AdminPanelRedirectsRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/settings': {
+      id: '/admin/_panel/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminPanelSettingsRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
     '/admin/_panel/testimonials': {
       id: '/admin/_panel/testimonials'
       path: '/testimonials'
       fullPath: '/admin/testimonials'
       preLoaderRoute: typeof AdminPanelTestimonialsRouteImport
       parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/users': {
+      id: '/admin/_panel/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminPanelUsersRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/api/public/admin-users': {
+      id: '/api/public/admin-users'
+      path: '/api/public/admin-users'
+      fullPath: '/api/public/admin-users'
+      preLoaderRoute: typeof ApiPublicAdminUsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/publish-site': {
+      id: '/api/public/publish-site'
+      path: '/api/public/publish-site'
+      fullPath: '/api/public/publish-site'
+      preLoaderRoute: typeof ApiPublicPublishSiteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/products/modular-operation-theatre/$variant': {
       id: '/products/modular-operation-theatre/$variant'
@@ -1322,23 +1486,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesComplianceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/_panel/blogs/': {
+      id: '/admin/_panel/blogs/'
+      path: '/blogs'
+      fullPath: '/admin/blogs/'
+      preLoaderRoute: typeof AdminPanelBlogsIndexRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/blogs/$id': {
+      id: '/admin/_panel/blogs/$id'
+      path: '/blogs/$id'
+      fullPath: '/admin/blogs/$id'
+      preLoaderRoute: typeof AdminPanelBlogsIdRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/pages/': {
+      id: '/admin/_panel/pages/'
+      path: '/pages'
+      fullPath: '/admin/pages/'
+      preLoaderRoute: typeof AdminPanelPagesIndexRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/pages/edit': {
+      id: '/admin/_panel/pages/edit'
+      path: '/pages/edit'
+      fullPath: '/admin/pages/edit'
+      preLoaderRoute: typeof AdminPanelPagesEditRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
   }
 }
 
 interface AdminPanelRouteChildren {
+  AdminPanelActivityRoute: typeof AdminPanelActivityRoute
   AdminPanelCategoriesRoute: typeof AdminPanelCategoriesRoute
   AdminPanelEnquiriesRoute: typeof AdminPanelEnquiriesRoute
   AdminPanelMediaRoute: typeof AdminPanelMediaRoute
+  AdminPanelRedirectsRoute: typeof AdminPanelRedirectsRoute
+  AdminPanelSettingsRoute: typeof AdminPanelSettingsRoute
   AdminPanelTestimonialsRoute: typeof AdminPanelTestimonialsRoute
+  AdminPanelUsersRoute: typeof AdminPanelUsersRoute
   AdminPanelIndexRoute: typeof AdminPanelIndexRoute
+  AdminPanelBlogsIdRoute: typeof AdminPanelBlogsIdRoute
+  AdminPanelPagesEditRoute: typeof AdminPanelPagesEditRoute
+  AdminPanelBlogsIndexRoute: typeof AdminPanelBlogsIndexRoute
+  AdminPanelPagesIndexRoute: typeof AdminPanelPagesIndexRoute
 }
 
 const AdminPanelRouteChildren: AdminPanelRouteChildren = {
+  AdminPanelActivityRoute: AdminPanelActivityRoute,
   AdminPanelCategoriesRoute: AdminPanelCategoriesRoute,
   AdminPanelEnquiriesRoute: AdminPanelEnquiriesRoute,
   AdminPanelMediaRoute: AdminPanelMediaRoute,
+  AdminPanelRedirectsRoute: AdminPanelRedirectsRoute,
+  AdminPanelSettingsRoute: AdminPanelSettingsRoute,
   AdminPanelTestimonialsRoute: AdminPanelTestimonialsRoute,
+  AdminPanelUsersRoute: AdminPanelUsersRoute,
   AdminPanelIndexRoute: AdminPanelIndexRoute,
+  AdminPanelBlogsIdRoute: AdminPanelBlogsIdRoute,
+  AdminPanelPagesEditRoute: AdminPanelPagesEditRoute,
+  AdminPanelBlogsIndexRoute: AdminPanelBlogsIndexRoute,
+  AdminPanelPagesIndexRoute: AdminPanelPagesIndexRoute,
 }
 
 const AdminPanelRouteWithChildren = AdminPanelRoute._addFileChildren(
@@ -1418,6 +1626,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogsIndexRoute: BlogsIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
   ResourcesIndexRoute: ResourcesIndexRoute,
+  ApiPublicAdminUsersRoute: ApiPublicAdminUsersRoute,
+  ApiPublicPublishSiteRoute: ApiPublicPublishSiteRoute,
   ProductsModularOperationTheatreVariantRoute:
     ProductsModularOperationTheatreVariantRoute,
   ResourcesComparisonsSlugRoute: ResourcesComparisonsSlugRoute,

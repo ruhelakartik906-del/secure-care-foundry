@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import build from "@/data/cms/build.json";
 import { supabase } from "@/integrations/supabase/client";
+import { adminApi } from "@/lib/admin/api";
 import { formatWhen } from "@/lib/admin/cms";
 
 /** Shows how many saved changes are waiting for the next website build, and starts one when a deploy hook is set. */
@@ -21,17 +22,18 @@ export function GoLiveCard() {
     queryKey: ["admin", "deploy-hook"],
     staleTime: 300_000,
     queryFn: async () => {
-      const { data, error } = await supabase.functions.invoke("publish-site", { body: { check: true } });
-      if (error) return { configured: false };
-      return { configured: Boolean((data as { configured?: boolean } | null)?.configured) };
+      try {
+        return { configured: Boolean((await adminApi<{ configured?: boolean }>("publish-site", { check: true })).configured), reachable: true };
+      } catch {
+        return { configured: false, reachable: false };
+      }
     },
   });
   async function publish() {
     setBusy(true);
-    const { data, error } = await supabase.functions.invoke("publish-site", { body: {} });
+    const result = await adminApi<{ ok?: boolean }>("publish-site", {}).catch(() => null);
     setBusy(false);
-    const result = data as { ok?: boolean; configured?: boolean } | null;
-    if (error || !result?.ok) return void toast.error("The website build could not be started. Please try again.");
+    if (!result?.ok) return void toast.error("The website build could not be started. Please try again.");
     toast.success("Website build started. Changes go live in a few minutes.");
   }
   const count = pending.data ?? 0;
