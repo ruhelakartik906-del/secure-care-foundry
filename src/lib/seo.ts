@@ -45,7 +45,7 @@ export const seo = (rawTitle: string, rawDescription: string, path: string, type
   const copy = pageSeo[path];
   const title = copy?.title ?? fitTitle(rawTitle);
   const description = copy?.description ?? fitDesc(rawDescription);
-  const canonical = absUrl(opts.canonical || path);
+  const canonical = absUrl(copy?.canonical || opts.canonical || path);
   const img = absUrl(socialImagePath(path));
   return {
     meta: [

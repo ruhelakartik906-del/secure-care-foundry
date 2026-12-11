@@ -1,3 +1,4 @@
+import { applyList } from "@/lib/cms/apply";
 // OT component/system pages from the master brief. Content avoids invented specs, counts or certifications.
 import { paintingSection, ppgiPanelSection, stainlessPanelSection, type ContentBlock } from "./content-blocks";
 
@@ -434,3 +435,4 @@ export const systemPages: SystemPage[] = [
 ];
 
 export const getSystemPage = (path: SystemPage["path"]) => systemPages.find((p) => p.path === path)!;
+applyList("system", systemPages, (p) => p.path);

@@ -1,3 +1,4 @@
+import { applyRecord } from "@/lib/cms/apply";
 /**
  * State-specific copy for the 48 state pages. The modular OT and MGPS pages of the same
  * state use separate notes and separate paragraph wording so they never share a paragraph.
@@ -213,3 +214,4 @@ export const stateLocal: Record<string, StateLocal> = {
     mgps: "Chandigarh hospitals are often expanding within fixed sector plots, so pipeline extensions are planned with zone isolation to keep existing wards on supply. Nearby projects in Mohali or Panchkula are surveyed under their own state's requirements.",
   },
 };
+applyRecord("statelocal", stateLocal);

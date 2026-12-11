@@ -5,6 +5,7 @@ import { hospitalOtPath } from "./retired-pages";
 import { locations } from "@/data/locations";
 import { modularOtOptions } from "@/data/products";
 import { cities, cityPath } from "@/data/cities";
+import cmsMeta from "@/data/cms/settings.json";
 
 // Production page indexing policy; preview-host noindex must not empty this sitemap.
 export const sitemapExcludedPaths: readonly string[] = ["/search", "/page-not-found", hospitalOtPath];
@@ -79,10 +80,18 @@ export const pageLastModified: Readonly<Record<string, string>> = {
   ].map((path) => [path, "2026-11-24"])),
 };
 
+// Dates of dashboard edits (each row's own last-saved date, never the build time).
+const cmsDates: Record<string, string> = {
+  ...(cmsMeta.pageDates as Record<string, string>),
+  ...Object.fromEntries(blogs.filter((b) => b.html !== undefined || b.category !== undefined).map((b) => [`/blogs/${b.slug}`, b.updatedAt ?? b.publishedAt])),
+};
+const later = (a?: string, b?: string) => (a && b ? (a > b ? a : b) : (a ?? b));
+
 export function sitemapEntries() {
-  return staticPaths().filter((path) => !sitemapExcludedPaths.includes(path)).map((path) => ({
+  const hidden = new Set(blogs.filter((b) => b.noindex).map((b) => `/blogs/${b.slug}`));
+  return staticPaths().filter((path) => !sitemapExcludedPaths.includes(path) && !hidden.has(path)).map((path) => ({
     path,
-    lastmod: pageLastModified[path],
+    lastmod: later(pageLastModified[path], cmsDates[path]),
   }));
 }
 

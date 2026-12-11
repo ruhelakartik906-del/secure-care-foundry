@@ -1,3 +1,4 @@
+import { applyDoc } from "@/lib/cms/apply";
 import type { ContentBlock } from "./content-blocks";
 
 export const aboutExpansion: ContentBlock[] = [
@@ -93,3 +94,4 @@ export const aboutExpansion: ContentBlock[] = [
     ]
   }
 ];
+applyDoc("about", aboutExpansion);

@@ -1,3 +1,5 @@
+import cmsBlogs from "./cms/blogs.json";
+import { mergeCmsBlogs } from "@/lib/cms/blogs";
 import { novemberBlogs } from "./blogs-nov5";
 import { modularOtBlogs } from "./blogs-modular-ot";
 
@@ -22,11 +24,17 @@ export type Blog = {
   sections: BlogSection[];
   /** Visible FAQ section mirrored in FAQPage JSON-LD. */
   faqs?: { q: string; a: string }[];
+  /** Posts written in the admin editor carry ready HTML instead of sections. */
+  html?: string;
+  metaDescription?: string;
+  canonical?: string;
+  noindex?: boolean;
+  category?: string;
 };
 
 const AUTHOR = "Unicare Medical Solutions Team";
 
-export const blogs: Blog[] = [
+const codeBlogs: Blog[] = [
   {
     slug: "what-is-cssd-hospital-sterilisation-department-guide",
     title: "What is CSSD? Guide to Hospital Sterilisation Departments",
@@ -228,6 +236,9 @@ export const blogs: Blog[] = [
   ...novemberBlogs,
   ...modularOtBlogs,
 ];
+
+/** Built-in posts, with dashboard posts (published at build time) added, replaced or removed. */
+export const blogs: Blog[] = mergeCmsBlogs(codeBlogs, cmsBlogs as { posts: Blog[]; removed: string[] });
 
 export function findBlog(slug: string, articles: readonly Blog[] = blogs) {
   return articles.find((article) => article.slug === slug);

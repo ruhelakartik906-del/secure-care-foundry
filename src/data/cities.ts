@@ -1,3 +1,4 @@
+import { applyList } from "@/lib/cms/apply";
 import { cityLocal, newCities } from "./city-local";
 export type City = {
   slug: string; // URL is /modular-ot-manufacturer-{slug}
@@ -115,6 +116,7 @@ export const cities: City[] = [
   }),
   ...newCities,
 ];
+applyList("city", cities, (c) => c.slug);
 /** Modular OT city pages only (MGPS city pages excluded). */
 export const otCities = cities.filter((c) => c.kind !== "mgps");
 

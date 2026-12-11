@@ -1,3 +1,4 @@
+import { applyRecord } from "@/lib/cms/apply";
 import type { ContentBlock } from "./content-blocks";
 
 export const variantExpansion: Record<string, ContentBlock[]> = {
@@ -996,3 +997,4 @@ export const variantExpansion: Record<string, ContentBlock[]> = {
     }
   ]
 };
+applyRecord("variantx", variantExpansion);

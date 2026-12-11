@@ -1,3 +1,4 @@
+import { applyList } from "@/lib/cms/apply";
 const jointLessPhotoSrc = "/images/jointless-modular-ot.webp";
 const jointLessPhoto = { url: jointLessPhotoSrc };
 const hplPhotoSrc = "/images/hpl-modular-ot.webp";
@@ -434,3 +435,5 @@ export const getModularOtOption = (slug: string) => modularOtOptions.find((optio
 
 export const priceLabel = (p: PriceInfo) =>
   p.type === "starting" ? `Starting from ₹${p.amount}` : p.type === "range" ? `${p.from} – ${p.to}`.replace(/₹₹/g, "₹") : "Price available on request";
+applyList("product", products, (p) => p.slug);
+applyList("option", modularOtOptions, (o) => o.slug);

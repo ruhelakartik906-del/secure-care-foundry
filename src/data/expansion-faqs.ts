@@ -1,3 +1,4 @@
+import { applyDoc, applyRecord } from "@/lib/cms/apply";
 export const aboutFaqs = [
   { q: "What does Unicare Medical Solutions supply?", a: "The company works on modular operation theatres, medical gas pipelines, critical-care fit-outs, CSSD and connected hospital infrastructure. The final supply and installation scope is agreed for each project." },
   { q: "Where are the office and works?", a: "The office is on Dasna Road in Ghaziabad. The works are in Adarsh Nagar, Ballabhgarh, District Faridabad. The complete addresses are shown on this page and on Contact." },
@@ -29,3 +30,5 @@ export const planningFaqs: Record<string, { q: string; a: string }[]> = {
     { q: "What are the price and lead time?", a: "Both are quoted for the specific filter, housing and room scope after the HVAC requirements have been reviewed." },
   ],
 };
+applyDoc("faqs:about", aboutFaqs);
+applyRecord("planningfaqs", planningFaqs);

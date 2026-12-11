@@ -14,7 +14,7 @@ export function Footer() {
         <div className="lg:col-span-3">
           <div className="inline-block bg-background p-2"><img src={logo} alt="Unicare Medical Solutions" width={180} height={60} className="h-12 w-auto" loading="lazy" /></div>
           <p className="mt-4 text-sm leading-relaxed text-navy-foreground/75">
-            Design, manufacturing and installation of modular operation theatres, medical gas pipeline systems and hospital infrastructure solutions.
+            {site.footerText || "Design, manufacturing and installation of modular operation theatres, medical gas pipeline systems and hospital infrastructure solutions."}
           </p>
         </div>
         <div className="lg:col-span-2">
@@ -50,6 +50,7 @@ export function Footer() {
             <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" /><span><strong className="text-navy-foreground">North India:</strong> <a href={site.phoneHref} className="font-semibold text-navy-foreground hover:underline">{site.phone}</a><br /><span className="text-xs">South India:</span> <a href={site.secondaryPhoneHref} className="text-xs hover:text-navy-foreground">{site.secondaryPhone}</a></span></li>
             <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0" /><a href={`mailto:${site.email}`} className="break-all hover:text-navy-foreground">{site.email}</a></li>
             <li><strong className="text-navy-foreground">Hours:</strong> {site.hours}</li>
+            {site.gst ? <li><strong className="text-navy-foreground">GSTIN:</strong> {site.gst}</li> : null}
           </ul>
           <div className="mt-4 flex gap-4 text-sm font-semibold"><a href={site.phoneHref} className="hover:underline">Call Us</a><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline"><WhatsAppIcon className="h-4 w-4" />WhatsApp Us</a></div>
         </div>

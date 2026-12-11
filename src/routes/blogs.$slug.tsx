@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PageHero, Faqs, faqSchema } from "@/components/site/common";
 import { Button } from "@/components/ui/button";
 import { findBlog, sectionId } from "@/data/blogs";
+import { htmlHeadings } from "@/lib/cms/blogs";
 import { products } from "@/data/products";
 import { site } from "@/data/site";
 import { blogSeo } from "@/lib/blog-seo";
@@ -22,12 +23,12 @@ export const Route = createFileRoute("/blogs/$slug")({
   head: ({ loaderData: blog }) => {
     if (!blog) { const s = blogSeo("Article unavailable | Unicare Medical Solutions", "The requested Unicare Medical Solutions article is unavailable.", routes.blogs); return { ...s, meta: [...s.meta, { name: "robots", content: "noindex, follow" }] }; }
     return {
-      ...blogSeo(blog.metaTitle ?? (blog.title.length + 10 > 60 ? blog.title : `${blog.title} | Unicare`), blog.excerpt, blogPath(blog.slug), blog.image, true),
+      ...blogSeo(blog.metaTitle ?? (blog.title.length + 10 > 60 ? blog.title : `${blog.title} | Unicare`), blog.metaDescription ?? blog.excerpt, blogPath(blog.slug), blog.image, true, { canonical: blog.canonical, noindex: blog.noindex }),
       scripts: [
         breadcrumbSchema([{ name: "Blogs", path: routes.blogs }, { name: blog.title, path: blogPath(blog.slug) }]),
         { type: "application/ld+json", children: JSON.stringify({
           "@context": "https://schema.org", "@type": "Article", headline: blog.title,
-          description: blog.excerpt, datePublished: blog.publishedAt, dateModified: blog.updatedAt ?? blog.publishedAt,
+          description: blog.metaDescription ?? blog.excerpt, datePublished: blog.publishedAt, dateModified: blog.updatedAt ?? blog.publishedAt,
           mainEntityOfPage: absUrl(blogPath(blog.slug)),
           ...(blog.author ? { author: { "@type": "Organization", name: blog.author, url: absUrl("/") } } : {}),
           publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absUrl("/images/unicare-logo.webp") } },
@@ -53,7 +54,8 @@ function Rich({ text }: { text: string }) {
 
 function BlogArticle() {
   const blog = Route.useLoaderData();
-  const toc = blog.sections.filter((s) => s.heading).map((s) => s.heading as string);
+  const rich = blog.html ? htmlHeadings(blog.html, sectionId) : null;
+  const toc = rich ? rich.toc : blog.sections.filter((s) => s.heading).map((s) => s.heading as string);
   const related = (blog.relatedProducts ?? []).map((slug) => products.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => Boolean(p));
   return <>
     <PageHero title={blog.title} crumbs={[{ label: "Blogs", to: routes.blogs }, { label: blog.title }]} />
@@ -69,6 +71,7 @@ function BlogArticle() {
           <p className="text-sm font-bold uppercase tracking-wide text-foreground">Table of contents</p>
           <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">{toc.map((h) => <li key={h}><a href={`#${sectionId(h)}`} className="text-brand-blue hover:underline">{h}</a></li>)}</ol>
         </nav>}
+        {rich && <div className="cms-html mt-8" dangerouslySetInnerHTML={{ __html: rich.html }} />}
         {blog.sections.map((section, index) => <section key={index} className="mt-8">
           {section.heading && <h2 id={sectionId(section.heading)} className="mb-4 scroll-mt-28 text-2xl font-bold text-foreground">{section.heading}</h2>}
           {section.paragraphs.map((paragraph, i) => <p key={i} className="mb-4 leading-relaxed text-foreground"><Rich text={paragraph} /></p>)}

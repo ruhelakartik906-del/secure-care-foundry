@@ -1,3 +1,4 @@
+import { applyRecord } from "@/lib/cms/apply";
 /**
  * Additional state-specific copy for the 24 modular OT state pages only (MGPS pages unaffected).
  * General, publicly known context; no clients, projects or figures beyond the road estimates in state-local.ts.
@@ -330,3 +331,4 @@ export const stateOtExtra: Record<string, StateOtExtra> = {
     ],
   },
 };
+applyRecord("stateot", stateOtExtra);

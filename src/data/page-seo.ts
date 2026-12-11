@@ -1,5 +1,6 @@
+import { applySeo } from "@/lib/cms/apply";
 /** Company-requested Task 4 overrides; unlisted URLs retain their existing copy. */
-export type PageCopy = { title?: string; h1?: string; description?: string };
+export type PageCopy = { title?: string; h1?: string; description?: string; canonical?: string };
 
 export const pageSeo: Record<string, PageCopy> = {
   "/products/oxygen-outlet": {
@@ -140,3 +141,4 @@ export const pageSeo: Record<string, PageCopy> = {
     description: "Modular OT, laminar air flow and MGPS for hospitals in Kanpur, Unnao and Etawah. Panels made at our Faridabad works and installed by our team.",
   },
 };
+applySeo(pageSeo);

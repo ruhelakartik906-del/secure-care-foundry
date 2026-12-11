@@ -82,12 +82,12 @@ const safeId = (v: string | null | undefined, re: RegExp) => (v && re.test(v.tri
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => {
-    const t = null as Tracking | null;
-    const ga = safeId(t?.ga4_id, /^G-[A-Z0-9]{4,20}$/);
-    const gtm = safeId(t?.gtm_id, /^GTM-[A-Z0-9]{4,12}$/);
-    const pixel = safeId(t?.meta_pixel_id, /^\d{8,20}$/);
+    const t: Tracking = { gsc_verification: null, bing_verification: site.bingVerification, ga4_id: site.ga4Id, gtm_id: site.gtmId, meta_pixel_id: site.metaPixelId, latitude: null, longitude: null, google_maps_url: null };
+    const ga = safeId(t.ga4_id, /^G-[A-Z0-9]{4,20}$/);
+    const gtm = safeId(t.gtm_id, /^GTM-[A-Z0-9]{4,12}$/);
+    const pixel = safeId(t.meta_pixel_id, /^\d{8,20}$/);
     const gsc = safeId(site.googleSiteVerification, /^[A-Za-z0-9_-]{10,100}$/);
-    const bing = safeId(t?.bing_verification, /^[A-Za-z0-9]{10,100}$/);
+    const bing = safeId(t.bing_verification, /^[A-Za-z0-9]{10,100}$/);
     return {
     meta: [
       { charSet: "utf-8" },

@@ -1,3 +1,4 @@
+import { applyDoc } from "@/lib/cms/apply";
 const heroSrc = "/images/modular-ot-hero.webp";
 const hero = { url: heroSrc };
 const otRoomSrc = "/images/modular-ot-room.webp";
@@ -54,3 +55,4 @@ export function mergeHome(saved: unknown): HomeContent {
   }
   return out;
 }
+applyDoc("home", homeDefaults);

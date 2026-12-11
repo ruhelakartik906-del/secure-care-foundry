@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { FileText, Files, Image, Inbox, LayoutDashboard, LogOut, MapPin, MessageSquareQuote, Package, Settings, Shuffle, Users, type LucideIcon } from "lucide-react";
+import { FileText, Files, History, Image, Inbox, LayoutDashboard, LogOut, MapPin, MessageSquareQuote, Package, Settings, Shuffle, Tags, Users } from "lucide-react";
 import { AuthCard } from "@/components/admin/AuthCard";
 import { Button } from "@/components/ui/button";
 import { signOutAdmin } from "@/lib/admin/auth";
@@ -18,18 +18,6 @@ export const Route = createFileRoute("/admin/_panel")({
   component: AdminPanel,
 });
 
-const comingSoon: { section: string; label: string; icon: LucideIcon }[] = [
-  { section: "blogs", label: "Blogs", icon: FileText },
-  { section: "pages", label: "Pages", icon: Files },
-  { section: "products", label: "Products", icon: Package },
-  { section: "locations", label: "Locations", icon: MapPin },
-  { section: "media", label: "Media", icon: Image },
-  { section: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
-  { section: "settings", label: "Settings", icon: Settings },
-  { section: "redirects", label: "Redirects", icon: Shuffle },
-  { section: "users", label: "Users", icon: Users },
-];
-
 const item = "flex min-h-10 shrink-0 items-center gap-2.5 px-3 py-2 text-sm text-navy-foreground/80 hover:bg-white/10 hover:text-navy-foreground";
 const activeItem = { className: `${item} bg-white/15 font-semibold text-navy-foreground` };
 
@@ -37,7 +25,7 @@ function AdminPanel() {
   const { admin } = Route.useRouteContext();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const enquiries = useQuery({ ...enquiriesQuery, enabled: admin.isAdmin });
+  const enquiries = useQuery({ ...enquiriesQuery, enabled: admin.isStaff });
   const newCount = enquiries.data?.filter((row) => row.status === "new").length ?? 0;
 
   async function handleSignOut() {
@@ -66,9 +54,19 @@ function AdminPanel() {
             <Inbox className="h-4 w-4" />Enquiries
             {newCount > 0 ? <span data-testid="new-enquiries-badge" aria-label={`${newCount} new enquiries`} className="ml-auto bg-accent px-1.5 py-0.5 text-xs font-semibold text-accent-foreground">{newCount}</span> : null}
           </Link>
-          {comingSoon.map(({ section, label, icon: Icon }) => (
-            <Link key={section} to="/admin/$section" params={{ section }} className={item} activeProps={activeItem}><Icon className="h-4 w-4" />{label}</Link>
-          ))}
+          <Link to="/admin/blogs" className={item} activeProps={activeItem}><FileText className="h-4 w-4" />Blogs</Link>
+          <Link to="/admin/categories" className={item} activeProps={activeItem}><Tags className="h-4 w-4" />Categories</Link>
+          <Link to="/admin/pages" search={{}} activeOptions={{ exact: true, includeSearch: true }} className={item} activeProps={activeItem}><Files className="h-4 w-4" />Pages</Link>
+          <Link to="/admin/pages" search={{ type: "product" }} activeOptions={{ exact: true, includeSearch: true }} className={item} activeProps={activeItem}><Package className="h-4 w-4" />Products</Link>
+          <Link to="/admin/pages" search={{ type: "location" }} activeOptions={{ exact: true, includeSearch: true }} className={item} activeProps={activeItem}><MapPin className="h-4 w-4" />Locations</Link>
+          <Link to="/admin/media" className={item} activeProps={activeItem}><Image className="h-4 w-4" />Media</Link>
+          <Link to="/admin/testimonials" className={item} activeProps={activeItem}><MessageSquareQuote className="h-4 w-4" />Testimonials</Link>
+          {admin.isAdmin ? <>
+            <Link to="/admin/settings" className={item} activeProps={activeItem}><Settings className="h-4 w-4" />Settings</Link>
+            <Link to="/admin/redirects" className={item} activeProps={activeItem}><Shuffle className="h-4 w-4" />Redirects</Link>
+            <Link to="/admin/users" className={item} activeProps={activeItem}><Users className="h-4 w-4" />Users</Link>
+            <Link to="/admin/activity" className={item} activeProps={activeItem}><History className="h-4 w-4" />Activity</Link>
+          </> : null}
           <button type="button" onClick={handleSignOut} className={`${item} text-left md:mt-4`}><LogOut className="h-4 w-4" />Sign out</button>
         </nav>
       </aside>

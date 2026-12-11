@@ -11,6 +11,15 @@ import { products, modularOtOptions } from "./data/products";
 import { locations } from "./data/locations";
 import { hospitalOtPath, hospitalOtDestination } from "./lib/retired-pages";
 import { withSecurityHeaders } from "./lib/security-headers";
+import { activeRedirects } from "./lib/cms/redirects";
+import { staticPaths } from "./lib/static-pages";
+
+// Redirects managed in the admin dashboard (same list as public/.htaccess and vercel.json).
+let cmsRedirects: Map<string, { to: string; code: number }> | undefined;
+function cmsRedirect(pathname: string) {
+  cmsRedirects ??= new Map(activeRedirects(staticPaths()).map((r) => [r.from, { to: r.to, code: r.code }]));
+  return cmsRedirects.get(pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname);
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -94,6 +103,8 @@ const siteServer = {
       const prerendering = typeof process !== "undefined" && process.env["TSS_PRERENDERING"] === "true";
       const isPage = !prerendering && request.method === "GET" && !/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !url.pathname.startsWith("/_") && !url.pathname.startsWith("/api/") && !url.pathname.startsWith("/assets/");
       if (isPage) {
+        const moved = cmsRedirect(url.pathname);
+        if (moved) return permanent(moved.to, moved.code);
         // one URL convention: no trailing slash
         if (url.pathname.length > 1 && url.pathname.endsWith("/")) return permanent(`${url.pathname.replace(/\/+$/, "")}${url.search}`);
         // flat & singular location URLs → canonical nested plural URLs

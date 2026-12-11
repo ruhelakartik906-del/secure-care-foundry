@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { AdminError } from "@/components/admin/AuthCard";
+import { GoLiveCard } from "@/components/admin/GoLiveCard";
 import { countByProduct, enquiriesQuery, enquiryCounts, formatIst, statusLabel } from "@/lib/admin/enquiries";
 
 export const Route = createFileRoute("/admin/_panel/")({
@@ -16,7 +17,6 @@ export const Route = createFileRoute("/admin/_panel/")({
 
 function Dashboard() {
   const { data } = useSuspenseQuery(enquiriesQuery);
-  const { admin } = Route.useRouteContext();
   const counts = enquiryCounts(data, new Date());
   const byProduct = countByProduct(data);
   const latest = data.slice(0, 5);
@@ -25,7 +25,7 @@ function Dashboard() {
   return (
     <div>
       <h1 className="font-display text-2xl font-bold text-foreground">Dashboard</h1>
-      {!admin.isAdmin ? <p className="mt-2 text-sm text-muted-foreground">Enquiries are visible to administrators only.</p> : null}
+      <GoLiveCard />
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {cards.map((card) => (
           <div key={card.label} className="border border-border bg-card p-5">

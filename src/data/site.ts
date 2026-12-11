@@ -1,3 +1,5 @@
+import cmsSettings from "./cms/settings.json";
+import { applySiteSettings } from "@/lib/cms/site-settings";
 export const site = {
   name: "Unicare Medical Solutions",
   legalName: "Unicare Medical Solutions",
@@ -13,7 +15,19 @@ export const site = {
   hours: "Mon – Sat, 9:30 AM – 6:30 PM",
   // Google Search Console META verification token (company-supplied).
   googleSiteVerification: "phTZI0wt5gLwwAWBg73mqyddsDa3JvrNZil8TfcOk-8",
+  // Optional details managed in the admin dashboard; empty until the company fills them in.
+  secondaryEmail: "",
+  gst: "",
+  footerText: "",
+  sameAs: [] as string[],
+  bingVerification: "",
+  ga4Id: "",
+  gtmId: "",
+  metaPixelId: "",
 };
+
+// Site settings saved in the admin dashboard replace the built-in values above when the website is built.
+applySiteSettings(site, cmsSettings.settings as Record<string, unknown> | null);
 
 export const whatsappLink = (text = "Hello Unicare Medical Solutions, I would like to enquire about your modular OT and hospital infrastructure solutions.") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

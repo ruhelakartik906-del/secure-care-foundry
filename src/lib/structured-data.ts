@@ -35,6 +35,8 @@ export const organizationSchema = () => ({
     { "@type": "PostalAddress", streetAddress: "357, Malkhan Singh Complex, Opp. Ambedkar Bhawan, Dasna Road", addressLocality: "Ghaziabad", postalCode: "201001", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
     { "@type": "PostalAddress", streetAddress: "Plot No. B/260, Adarsh Nagar, Subedar Colony", addressLocality: "Ballabhgarh", postalCode: "121004", addressRegion: "Haryana", addressCountry: "IN" },
   ],
+  ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+  ...(site.gst ? { taxID: site.gst } : {}),
   // TODO: Add sameAs only after the company supplies verified LinkedIn, Facebook, IndiaMART and YouTube profile URLs.
   // TODO: foundingDate, founder and GSTIN require actual company-approved values.
 });

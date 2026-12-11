@@ -1,3 +1,4 @@
+import { applyDoc } from "@/lib/cms/apply";
 import { products } from "./products";
 
 export type FaqGroup = { title: string; link?: { label: string; to: string }; faqs: { q: string; a: string }[] };
@@ -8,6 +9,8 @@ export const generalFaqs = [
   { q: "How do I start a project with you?", a: "Send your requirement through the enquiry form, call or WhatsApp. We discuss the scope, review drawings or visit the site, and then share a technical proposal and quotation." },
   { q: "Can you upgrade an existing operation theatre?", a: "Yes. Existing theatres can often be upgraded to modular or semi-modular after a site assessment of the room, HVAC and services." },
 ];
+
+applyDoc("faqs:general", generalFaqs);
 
 export const homeFaqs = [
   generalFaqs[0]!,

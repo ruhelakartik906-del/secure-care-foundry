@@ -1,3 +1,4 @@
+import { applyList } from "@/lib/cms/apply";
 export type Location = { slug: string; name: string; type: "State" | "Union Territory"; cities: string[]; context: string };
 
 /** Opening sentence for a location; contexts starting with "has " read as a verb phrase. */
@@ -36,3 +37,4 @@ export const locations: Location[] = [
 ];
 
 export const getLocation = (slug: string) => locations.find((l) => l.slug === slug);
+applyList("location", locations, (l) => l.slug);

@@ -1,3 +1,4 @@
+import { applyList } from "@/lib/cms/apply";
 import { resourceExpansion } from "@/data/resource-expansion";
 import { resourceMore } from "@/data/resource-expansion-more";
 /**
@@ -237,3 +238,5 @@ export const comparisons: Resource[] = baseComparisons.map(expand);
 
 export const getCompliance = (slug: string) => compliance.find((c) => c.slug === slug);
 export const getComparison = (slug: string) => comparisons.find((c) => c.slug === slug);
+applyList("resource", compliance, (r) => r.slug);
+applyList("resource", comparisons, (r) => r.slug);

@@ -1,3 +1,4 @@
+import { applyRecord } from "@/lib/cms/apply";
 /**
  * Long-form product page content (requested SEO expansion, Oct 2026).
  * Rules: no invented specs, prices or certifications. Unknown figures are
@@ -676,3 +677,6 @@ export const variantSections: Record<string, ContentBlock[]> = {
   "ppgi-modular-ot": ppgiPanelSection,
   "stainless-steel-modular-ot": stainlessPanelSection,
 };
+applyRecord("longform", productLongForm);
+applyRecord("extra", productExtraSections);
+applyRecord("variantsec", variantSections);

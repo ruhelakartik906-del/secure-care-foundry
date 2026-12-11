@@ -203,3 +203,20 @@
   main nav a, main ol li a { display: inline-flex; align-items: center; min-height: 24px; }
   main p a, main li a, main td a, main dd a, main address a { padding-block: 4px; }
 }
+
+/* Blog posts written in the admin editor: same look as the built-in article sections. */
+.cms-html h2 { margin: 2rem 0 1rem; scroll-margin-top: 7rem; font-size: 1.5rem; line-height: 2rem; font-weight: 700; color: var(--foreground); }
+.cms-html h3 { margin: 1.5rem 0 0.75rem; font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; color: var(--foreground); }
+.cms-html p { margin-bottom: 1rem; line-height: 1.625; color: var(--foreground); }
+.cms-html ul, .cms-html ol { margin-bottom: 1rem; padding-left: 1.25rem; line-height: 1.625; }
+.cms-html ul { list-style: disc; }
+.cms-html ol { list-style: decimal; }
+.cms-html li { margin-bottom: 0.5rem; }
+.cms-html li p { margin-bottom: 0; }
+.cms-html a { color: var(--brand-blue); text-decoration: underline; }
+.cms-html img { margin: 1.5rem 0; height: auto; max-width: 100%; }
+.cms-html blockquote { margin: 1rem 0; border-left: 3px solid var(--border); padding-left: 1rem; color: var(--muted-foreground); }
+.cms-html table { margin: 1.5rem 0; display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.875rem; }
+.cms-html th, .cms-html td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+.cms-html th { background: var(--muted); font-weight: 600; }
+.cms-html td p, .cms-html th p { margin-bottom: 0; }

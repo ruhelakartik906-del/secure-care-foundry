@@ -1,3 +1,4 @@
+import { applyRecord } from "@/lib/cms/apply";
 import type { ContentBlock } from "./content-blocks";
 
 export const planningExpansion: Record<string, ContentBlock[]> = {
@@ -362,3 +363,4 @@ export const planningExpansion: Record<string, ContentBlock[]> = {
     }
   ]
 };
+applyRecord("planning", planningExpansion);

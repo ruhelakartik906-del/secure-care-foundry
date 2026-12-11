@@ -13,4 +13,21 @@ const paths = staticPaths();
 writeFileSync("prerender-pages.json", JSON.stringify([...paths, "/page-not-found", "/admin"], null, 0));
 writeFileSync("public/sitemap.xml", sitemapXml());
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-console.log(paths.length, "pages");
+
+// Redirects from the admin dashboard, written into each host's own rules.
+const { activeRedirects } = await import("../src/lib/cms/redirects");
+const redirects = activeRedirects(paths);
+const BEGIN = "# BEGIN dashboard redirects (generated at build; edit them in the admin dashboard)";
+const END = "# END dashboard redirects";
+const esc = (value: string) => value.replace(/[.+*?^$()[\]{}|\\]/g, "\\$&");
+const block = [BEGIN, ...redirects.map((r) => `RewriteRule ^${esc(r.from.slice(1))}/?$ ${r.to} [L,R=${r.code}]`), END].join("\n");
+let htaccess = readFileSync("public/.htaccess", "utf8");
+if (htaccess.includes(BEGIN)) htaccess = htaccess.replace(new RegExp(`${esc(BEGIN)}[\\s\\S]*?${esc(END)}`), () => block);
+else if (redirects.length) htaccess = htaccess.replace("RewriteRule ^(blog|reset-password|projects)", () => `${block}\nRewriteRule ^(blog|reset-password|projects)`);
+writeFileSync("public/.htaccess", htaccess);
+
+const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as { redirects: Record<string, unknown>[] };
+const fixed = vercel.redirects.filter((r) => !("statusCode" in r) || r["source"] === "/products/modular-operation-theatre/hospital-modular-ot");
+const next = [...fixed, ...redirects.map((r) => ({ source: r.from, destination: r.to, statusCode: r.code }))];
+if (JSON.stringify(next) !== JSON.stringify(vercel.redirects)) writeFileSync("vercel.json", `${JSON.stringify({ ...vercel, redirects: next }, null, 2)}\n`);
+console.log(paths.length, "pages,", redirects.length, "dashboard redirects");

@@ -90,9 +90,12 @@ export type Database = {
           author: string
           canonical_url: string | null
           category: string
+          code_slug: string | null
           content: NonNullable<Json>
           content_html: string | null
           created_at: string
+          deleted_at: string | null
+          edited: boolean
           excerpt: string
           faqs: NonNullable<Json>
           featured_image_alt: string | null
@@ -128,9 +131,12 @@ export type Database = {
           author?: string
           canonical_url?: string | null
           category?: string
+          code_slug?: string | null
           content?: NonNullable<Json>
           content_html?: string | null
           created_at?: string
+          deleted_at?: string | null
+          edited?: boolean
           excerpt?: string
           faqs?: NonNullable<Json>
           featured_image_alt?: string | null
@@ -165,9 +171,12 @@ export type Database = {
           author?: string
           canonical_url?: string | null
           category?: string
+          code_slug?: string | null
           content?: NonNullable<Json>
           content_html?: string | null
           created_at?: string
+          deleted_at?: string | null
+          edited?: boolean
           excerpt?: string
           faqs?: NonNullable<Json>
           featured_image_alt?: string | null
@@ -206,6 +215,8 @@ export type Database = {
           city: string | null
           content: NonNullable<Json>
           created_at: string
+          data: NonNullable<Json>
+          edited: boolean
           faqs: NonNullable<Json>
           focus_keywords: string[]
           id: string
@@ -218,6 +229,7 @@ export type Database = {
           og_description: string | null
           og_image: string | null
           og_title: string | null
+          overrides: NonNullable<Json>
           product_slug: string
           published: boolean
           schema_type: string
@@ -234,6 +246,8 @@ export type Database = {
           city?: string | null
           content?: NonNullable<Json>
           created_at?: string
+          data?: NonNullable<Json>
+          edited?: boolean
           faqs?: NonNullable<Json>
           focus_keywords?: string[]
           id?: string
@@ -246,6 +260,7 @@ export type Database = {
           og_description?: string | null
           og_image?: string | null
           og_title?: string | null
+          overrides?: NonNullable<Json>
           product_slug: string
           published?: boolean
           schema_type?: string
@@ -261,6 +276,8 @@ export type Database = {
           city?: string | null
           content?: NonNullable<Json>
           created_at?: string
+          data?: NonNullable<Json>
+          edited?: boolean
           faqs?: NonNullable<Json>
           focus_keywords?: string[]
           id?: string
@@ -273,6 +290,7 @@ export type Database = {
           og_description?: string | null
           og_image?: string | null
           og_title?: string | null
+          overrides?: NonNullable<Json>
           product_slug?: string
           published?: boolean
           schema_type?: string
@@ -288,17 +306,23 @@ export type Database = {
       cms_pages: {
         Row: {
           content: NonNullable<Json>
+          edited: boolean
+          overrides: NonNullable<Json>
           slug: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           content?: NonNullable<Json>
+          edited?: boolean
+          overrides?: NonNullable<Json>
           slug: string
           updated_at?: string
         }
         Update: {
           content?: NonNullable<Json>
+          edited?: boolean
+          overrides?: NonNullable<Json>
           slug?: string
           updated_at?: string
         }
@@ -311,6 +335,8 @@ export type Database = {
           canonical_url: string | null
           category: string
           created_at: string
+          data: NonNullable<Json>
+          edited: boolean
           faqs: NonNullable<Json>
           features: NonNullable<Json>
           focus_keyword: string | null
@@ -324,6 +350,7 @@ export type Database = {
           og_description: string | null
           og_image: string | null
           og_title: string | null
+          overrides: NonNullable<Json>
           parent_slug: string | null
           price_from: string | null
           price_to: string | null
@@ -350,6 +377,8 @@ export type Database = {
           canonical_url?: string | null
           category: string
           created_at?: string
+          data?: NonNullable<Json>
+          edited?: boolean
           faqs?: NonNullable<Json>
           features?: NonNullable<Json>
           focus_keyword?: string | null
@@ -363,6 +392,7 @@ export type Database = {
           og_description?: string | null
           og_image?: string | null
           og_title?: string | null
+          overrides?: NonNullable<Json>
           parent_slug?: string | null
           price_from?: string | null
           price_to?: string | null
@@ -388,6 +418,8 @@ export type Database = {
           canonical_url?: string | null
           category?: string
           created_at?: string
+          data?: NonNullable<Json>
+          edited?: boolean
           faqs?: NonNullable<Json>
           features?: NonNullable<Json>
           focus_keyword?: string | null
@@ -401,6 +433,7 @@ export type Database = {
           og_description?: string | null
           og_image?: string | null
           og_title?: string | null
+          overrides?: NonNullable<Json>
           parent_slug?: string | null
           price_from?: string | null
           price_to?: string | null
@@ -429,12 +462,14 @@ export type Database = {
           default_meta_description: string | null
           default_og_image: string | null
           default_seo_title: string | null
+          edited: boolean
           email: string
           favicon_url: string | null
           footer_description: string
           ga4_id: string | null
           google_maps_url: string | null
           gsc_verification: string | null
+          gst_number: string | null
           gtm_id: string | null
           id: string
           latitude: number | null
@@ -444,6 +479,7 @@ export type Database = {
           office_address: string
           organization_logo: string | null
           phone: string
+          secondary_email: string | null
           secondary_phone: string
           social_links: NonNullable<Json>
           updated_at: string
@@ -459,12 +495,14 @@ export type Database = {
           default_meta_description?: string | null
           default_og_image?: string | null
           default_seo_title?: string | null
+          edited?: boolean
           email: string
           favicon_url?: string | null
           footer_description: string
           ga4_id?: string | null
           google_maps_url?: string | null
           gsc_verification?: string | null
+          gst_number?: string | null
           gtm_id?: string | null
           id?: string
           latitude?: number | null
@@ -474,6 +512,7 @@ export type Database = {
           office_address: string
           organization_logo?: string | null
           phone: string
+          secondary_email?: string | null
           secondary_phone: string
           social_links?: NonNullable<Json>
           updated_at?: string
@@ -488,12 +527,14 @@ export type Database = {
           default_meta_description?: string | null
           default_og_image?: string | null
           default_seo_title?: string | null
+          edited?: boolean
           email?: string
           favicon_url?: string | null
           footer_description?: string
           ga4_id?: string | null
           google_maps_url?: string | null
           gsc_verification?: string | null
+          gst_number?: string | null
           gtm_id?: string | null
           id?: string
           latitude?: number | null
@@ -503,6 +544,7 @@ export type Database = {
           office_address?: string
           organization_logo?: string | null
           phone?: string
+          secondary_email?: string | null
           secondary_phone?: string
           social_links?: NonNullable<Json>
           updated_at?: string
@@ -668,10 +710,48 @@ export type Database = {
         }
         Relationships: []
       }
+      media_assets: {
+        Row: {
+          alt: string
+          created_at: string
+          created_by: string | null
+          height: number | null
+          id: string
+          path: string
+          size_bytes: number | null
+          url: string
+          width: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt: string
+          created_at?: string
+          created_by?: string | null
+          height?: number | null
+          id?: string
+          path: string
+          size_bytes?: number | null
+          url: string
+          width?: number | null
+        }
+        Update: {
+          alt?: string
+          created_at?: string
+          created_by?: string | null
+          height?: number | null
+          id?: string
+          path?: string
+          size_bytes?: number | null
+          url?: string
+          width?: number | null
+        }
+        Relationships: []
+      }
       redirects: {
         Row: {
           auto_created: boolean
           created_at: string
+          enabled: boolean
           from_path: string
           id: string
           status_code: number
@@ -682,6 +762,7 @@ export type Database = {
         Insert: {
           auto_created?: boolean
           created_at?: string
+          enabled?: boolean
           from_path: string
           id?: string
           status_code?: number
@@ -691,11 +772,34 @@ export type Database = {
         Update: {
           auto_created?: boolean
           created_at?: string
+          enabled?: boolean
           from_path?: string
           id?: string
           status_code?: number
           to_path?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      staff_invites: {
+        Row: {
+          created_at: string
+          email: string
+          invited_by: string | null
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
         }
         Relationships: []
       }
@@ -723,6 +827,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cms_pending_changes: { Args: { _since: string }; Returns: number }
+      cms_public_snapshot: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
