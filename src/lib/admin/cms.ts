@@ -43,7 +43,7 @@ export function sectionsToHtml(sections: BlogSection[]): string {
 }
 
 // ---------- Media library ----------
-// Files live in the private "media" bucket. Content stores "/cms-media/<path>"; the website build copies those files onto the site's own domain.
+// Files live in the private "media" bucket (staff only; no anonymous read). Content stores "/cms-media/<path>"; the website build copies those files onto the site's own domain.
 export const MEDIA_PREFIX = "/cms-media/";
 const SIGNED = /https?:\/\/[^"'\s)]+\/storage\/v1\/object\/sign\/media\/([A-Za-z0-9/_.-]+)\?token=[^"'\s)]+/g;
 

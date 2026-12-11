@@ -71,6 +71,13 @@
       "when": 1796982324612,
       "tag": "0009_media_public_read_and_owner_check",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796983151850,
+      "tag": "0010_media_remove_anonymous_read",
+      "breakpoints": true
     }
   ]
 }

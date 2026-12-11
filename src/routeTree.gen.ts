@@ -83,6 +83,7 @@ import { Route as AdminPanelBlogsIndexRouteImport } from './routes/admin._panel.
 import { Route as AdminPanelBlogsIdRouteImport } from './routes/admin._panel.blogs.$id'
 import { Route as AdminPanelPagesIndexRouteImport } from './routes/admin._panel.pages.index'
 import { Route as AdminPanelPagesEditRouteImport } from './routes/admin._panel.pages.edit'
+import { Route as ApiPublicCmsMediaSplatRouteImport } from './routes/api/public/cms-media.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -479,6 +480,11 @@ const AdminPanelPagesEditRoute = AdminPanelPagesEditRouteImport.update({
   path: '/pages/edit',
   getParentRoute: () => AdminPanelRoute,
 } as any)
+const ApiPublicCmsMediaSplatRoute = ApiPublicCmsMediaSplatRouteImport.update({
+  id: '/api/public/cms-media/$',
+  path: '/api/public/cms-media/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -552,6 +558,7 @@ export interface FileRoutesByFullPath {
   '/resources/compliance/': typeof ResourcesComplianceIndexRoute
   '/admin/blogs/$id': typeof AdminPanelBlogsIdRoute
   '/admin/pages/edit': typeof AdminPanelPagesEditRoute
+  '/api/public/cms-media/$': typeof ApiPublicCmsMediaSplatRoute
   '/admin/blogs/': typeof AdminPanelBlogsIndexRoute
   '/admin/pages/': typeof AdminPanelPagesIndexRoute
 }
@@ -626,6 +633,7 @@ export interface FileRoutesByTo {
   '/resources/compliance': typeof ResourcesComplianceIndexRoute
   '/admin/blogs/$id': typeof AdminPanelBlogsIdRoute
   '/admin/pages/edit': typeof AdminPanelPagesEditRoute
+  '/api/public/cms-media/$': typeof ApiPublicCmsMediaSplatRoute
   '/admin/blogs': typeof AdminPanelBlogsIndexRoute
   '/admin/pages': typeof AdminPanelPagesIndexRoute
 }
@@ -703,6 +711,7 @@ export interface FileRoutesById {
   '/resources/compliance/': typeof ResourcesComplianceIndexRoute
   '/admin/_panel/blogs/$id': typeof AdminPanelBlogsIdRoute
   '/admin/_panel/pages/edit': typeof AdminPanelPagesEditRoute
+  '/api/public/cms-media/$': typeof ApiPublicCmsMediaSplatRoute
   '/admin/_panel/blogs/': typeof AdminPanelBlogsIndexRoute
   '/admin/_panel/pages/': typeof AdminPanelPagesIndexRoute
 }
@@ -780,6 +789,7 @@ export interface FileRouteTypes {
     | '/resources/compliance/'
     | '/admin/blogs/$id'
     | '/admin/pages/edit'
+    | '/api/public/cms-media/$'
     | '/admin/blogs/'
     | '/admin/pages/'
   fileRoutesByTo: FileRoutesByTo
@@ -854,6 +864,7 @@ export interface FileRouteTypes {
     | '/resources/compliance'
     | '/admin/blogs/$id'
     | '/admin/pages/edit'
+    | '/api/public/cms-media/$'
     | '/admin/blogs'
     | '/admin/pages'
   id:
@@ -930,6 +941,7 @@ export interface FileRouteTypes {
     | '/resources/compliance/'
     | '/admin/_panel/blogs/$id'
     | '/admin/_panel/pages/edit'
+    | '/api/public/cms-media/$'
     | '/admin/_panel/blogs/'
     | '/admin/_panel/pages/'
   fileRoutesById: FileRoutesById
@@ -992,6 +1004,7 @@ export interface RootRouteChildren {
   ResourcesComplianceSlugRoute: typeof ResourcesComplianceSlugRoute
   ResourcesComparisonsIndexRoute: typeof ResourcesComparisonsIndexRoute
   ResourcesComplianceIndexRoute: typeof ResourcesComplianceIndexRoute
+  ApiPublicCmsMediaSplatRoute: typeof ApiPublicCmsMediaSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1514,6 +1527,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPanelPagesEditRouteImport
       parentRoute: typeof AdminPanelRoute
     }
+    '/api/public/cms-media/$': {
+      id: '/api/public/cms-media/$'
+      path: '/api/public/cms-media/$'
+      fullPath: '/api/public/cms-media/$'
+      preLoaderRoute: typeof ApiPublicCmsMediaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1634,6 +1654,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesComplianceSlugRoute: ResourcesComplianceSlugRoute,
   ResourcesComparisonsIndexRoute: ResourcesComparisonsIndexRoute,
   ResourcesComplianceIndexRoute: ResourcesComplianceIndexRoute,
+  ApiPublicCmsMediaSplatRoute: ApiPublicCmsMediaSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Anyone can open media files" ON storage.objects;

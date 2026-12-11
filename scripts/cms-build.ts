@@ -9,6 +9,8 @@ import { dirname } from "node:path";
 const API = process.env["VITE_SUPABASE_URL"] || process.env["SUPABASE_URL"] || "https://kaylsntpidnavsrpywhq.supabase.co";
 // Publishable (public) key: it can only read what the database marks as published.
 const KEY = process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_PUBLISHABLE_KEY"] || "sb_publishable_TT8wPS3JuhGkAMt8ve4DYA_Uo2pBlo5";
+// Published dashboard images come from the app's own checked link; the image library itself is private.
+const MEDIA_ORIGIN = (process.env["CMS_MEDIA_ORIGIN"] || "https://secure-care-foundry.lovable.app").replace(/\/+$/, "");
 const DIR = "src/data/cms";
 const write = (name: string, value: unknown) => writeFileSync(`${DIR}/${name}.json`, `${JSON.stringify(value)}\n`);
 
@@ -53,7 +55,7 @@ async function pull(): Promise<boolean> {
     const target = `public/cms-media/${path}`;
     if (existsSync(target)) continue;
     try {
-      const file = await fetch(`${API}/storage/v1/object/media/${path}`, { headers: { apikey: KEY, authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(30_000) });
+      const file = await fetch(`${MEDIA_ORIGIN}/api/public/cms-media/${path}`, { signal: AbortSignal.timeout(30_000) });
       if (!file.ok) throw new Error(String(file.status));
       mkdirSync(dirname(target), { recursive: true });
       writeFileSync(target, Buffer.from(await file.arrayBuffer()));
