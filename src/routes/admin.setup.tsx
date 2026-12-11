@@ -8,7 +8,9 @@ import { supabase } from "@/integrations/supabase/client";
 // First-time owner setup. Not linked from anywhere; the database accepts only the company owner's email.
 export const Route = createFileRoute("/admin/setup")({
   beforeLoad: async () => {
-    const { data } = await supabase.auth.getSession();
+    // Loaded on demand so public pages never download the backend client.
+    const { supabase: client } = await import("@/integrations/supabase/client");
+    const { data } = await client.auth.getSession();
     if (data.session) throw redirect({ to: "/admin" });
   },
   head: () => ({ meta: [{ title: "Admin setup | Unicare Medical Solutions" }, { name: "robots", content: "noindex, nofollow" }] }),

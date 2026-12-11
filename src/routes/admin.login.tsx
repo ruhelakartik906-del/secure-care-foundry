@@ -7,7 +7,9 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/login")({
   beforeLoad: async () => {
-    const { data } = await supabase.auth.getSession();
+    // Loaded on demand so public pages never download the backend client.
+    const { supabase: client } = await import("@/integrations/supabase/client");
+    const { data } = await client.auth.getSession();
     if (data.session) throw redirect({ to: "/admin" });
   },
   head: () => ({ meta: [{ title: "Admin sign in | Unicare Medical Solutions" }, { name: "robots", content: "noindex, nofollow" }] }),

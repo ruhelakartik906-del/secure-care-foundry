@@ -19,7 +19,11 @@ export const Route = createFileRoute("/admin/_panel/enquiries")({
     }
     return out;
   },
-  loader: ({ context }) => context.queryClient.ensureQueryData(enquiriesQuery),
+  loader: async ({ context }) => {
+    // Loaded on demand so public pages never download the backend client.
+    const { enquiriesQuery: query } = await import("@/lib/admin/enquiries");
+    await context.queryClient.ensureQueryData(query);
+  },
   component: EnquiriesPage,
   errorComponent: () => <AdminError />,
   notFoundComponent: () => <AdminError message="This admin page does not exist." />,

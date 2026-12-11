@@ -3,12 +3,14 @@ import { Link, Outlet, createFileRoute, redirect, useNavigate } from "@tanstack/
 import { FileText, Files, Image, Inbox, LayoutDashboard, LogOut, MapPin, MessageSquareQuote, Package, Settings, Shuffle, Users, type LucideIcon } from "lucide-react";
 import { AuthCard } from "@/components/admin/AuthCard";
 import { Button } from "@/components/ui/button";
-import { loadAdminSession, signOutAdmin } from "@/lib/admin/auth";
+import { signOutAdmin } from "@/lib/admin/auth";
 import { enquiriesQuery } from "@/lib/admin/enquiries";
 
 // Guard for every admin page: signed out -> sign-in page; signed in without a staff role -> access denied.
 export const Route = createFileRoute("/admin/_panel")({
   beforeLoad: async () => {
+    // Loaded on demand so public pages never download the backend client.
+    const { loadAdminSession } = await import("@/lib/admin/auth");
     const session = await loadAdminSession();
     if (!session) throw redirect({ to: "/admin/login" });
     return { admin: session };

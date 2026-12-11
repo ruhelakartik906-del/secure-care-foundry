@@ -20,9 +20,9 @@
 - Header menu groups live in `src/components/site/nav-data.ts` (shared by desktop and mobile); catalogue products not listed there are appended automatically.
 - Public URLs are built from helpers in `src/lib/routes.ts` (and `cityPath`), so header, footer, homepage, related links and the sitemap never diverge for the same page.
 
-- The public site is fully static: all content lives in `src/data/*.ts` and the site never queries the backend, so it runs on Hostinger static hosting.
+- Public pages are fully static (`src/data/*.ts`) and never read the backend, so they run on static hosting.
 - Every public page is prerendered from `prerender-pages.json`; run `bun scripts/gen-static.ts` after adding pages to refresh it plus `public/sitemap.xml` and `public/robots.txt`, because the static host cannot generate them.
-- Enquiry forms post only to FormSubmit (AJAX) and show success only when it confirms, because there is no backend to store leads.
+- Enquiry forms send the FormSubmit email plus an independent insert-only copy to `enquiries` (`src/lib/enquiry-save.ts`); either one succeeding shows success.
 - Hostinger URL rules (HTTPS, canonical host, clean URLs, 404, old blog/admin 301s) live in `public/.htaccess`; `src/server.ts` mirrors them for Lovable hosting.
 - `scripts/gen-static.ts` derives static public paths from route files into `public-route-paths.ts`; dynamic data paths remain in `staticPaths`, and shared `sitemap.ts` applies exclusions and only authoritative page-change dates so static and server sitemaps agree.
 - Blog articles live in the static data module and render through `/blogs` and `/blogs/$slug`; static path generation includes every article, so publishing company-supplied content needs no backend or admin.
@@ -44,3 +44,4 @@
 - State-page local copy lives in `src/data/state-local.ts` with separate OT and MGPS paragraphs (never shared); city pages (OT and MGPS kinds) merge `src/data/city-local.ts` into `cities`, with `otCities` used wherever links are labelled "Modular OT".
 - Blog text may hold `[anchor](/path)` links and optional `faqs` (visible + FAQPage), so static articles cross-link without HTML in data.
 - Page-specific keyword copy (main OT, Delhi, Ghaziabad) lives in `src/data/modular-ot-keywords.ts`, not in shared templates.
+- `/admin/*` rules: `src/routes/AGENTS.md`.

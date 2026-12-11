@@ -4,7 +4,11 @@ import { AdminError } from "@/components/admin/AuthCard";
 import { countByProduct, enquiriesQuery, enquiryCounts, formatIst, statusLabel } from "@/lib/admin/enquiries";
 
 export const Route = createFileRoute("/admin/_panel/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(enquiriesQuery),
+  loader: async ({ context }) => {
+    // Loaded on demand so public pages never download the backend client.
+    const { enquiriesQuery: query } = await import("@/lib/admin/enquiries");
+    await context.queryClient.ensureQueryData(query);
+  },
   component: Dashboard,
   errorComponent: () => <AdminError />,
   notFoundComponent: () => <AdminError message="This admin page does not exist." />,
