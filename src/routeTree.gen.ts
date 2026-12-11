@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DigitalOperationTheatreRouteImport } from './routes/digital-operation-theatre'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -48,6 +49,10 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as AdminPanelRouteImport } from './routes/admin._panel'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
+import { Route as AdminSetupRouteImport } from './routes/admin.setup'
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as MedicalGasPipelineManufacturerStateRouteImport } from './routes/medical-gas-pipeline-manufacturer.$state'
@@ -58,6 +63,9 @@ import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ServicesHospitalProjectConsultingRouteImport } from './routes/services.hospital-project-consulting'
+import { Route as AdminPanelIndexRouteImport } from './routes/admin._panel.index'
+import { Route as AdminPanelSectionRouteImport } from './routes/admin._panel.$section'
+import { Route as AdminPanelEnquiriesRouteImport } from './routes/admin._panel.enquiries'
 import { Route as ProductsModularOperationTheatreVariantRouteImport } from './routes/products.modular-operation-theatre.$variant'
 import { Route as ResourcesComparisonsIndexRouteImport } from './routes/resources.comparisons.index'
 import { Route as ResourcesComparisonsSlugRouteImport } from './routes/resources.comparisons.$slug'
@@ -72,6 +80,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -276,6 +289,25 @@ const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminPanelRoute = AdminPanelRouteImport.update({
+  id: '/_panel',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSetupRoute = AdminSetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => AdminRoute,
+} as any)
 const BlogsIndexRoute = BlogsIndexRouteImport.update({
   id: '/blogs/',
   path: '/blogs/',
@@ -331,6 +363,21 @@ const ServicesHospitalProjectConsultingRoute =
     path: '/services/hospital-project-consulting',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AdminPanelIndexRoute = AdminPanelIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelSectionRoute = AdminPanelSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelEnquiriesRoute = AdminPanelEnquiriesRouteImport.update({
+  id: '/enquiries',
+  path: '/enquiries',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
 const ProductsModularOperationTheatreVariantRoute =
   ProductsModularOperationTheatreVariantRouteImport.update({
     id: '/products/modular-operation-theatre/$variant',
@@ -364,6 +411,7 @@ const ResourcesComplianceSlugRoute = ResourcesComplianceSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/digital-operation-theatre': typeof DigitalOperationTheatreRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -401,6 +449,9 @@ export interface FileRoutesByFullPath {
   '/sitemap': typeof SitemapRoute
   '/solutions': typeof SolutionsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/medical-gas-pipeline-manufacturer/$state': typeof MedicalGasPipelineManufacturerStateRoute
   '/medical-gas-pipeline-manufacturers-in/$state': typeof MedicalGasPipelineManufacturersInStateRoute
@@ -411,15 +462,19 @@ export interface FileRoutesByFullPath {
   '/blogs/': typeof BlogsIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
+  '/admin/$section': typeof AdminPanelSectionRoute
+  '/admin/enquiries': typeof AdminPanelEnquiriesRoute
   '/products/modular-operation-theatre/$variant': typeof ProductsModularOperationTheatreVariantRoute
   '/resources/comparisons/$slug': typeof ResourcesComparisonsSlugRoute
   '/resources/compliance/$slug': typeof ResourcesComplianceSlugRoute
+  '/admin/': typeof AdminPanelIndexRoute
   '/resources/comparisons/': typeof ResourcesComparisonsIndexRoute
   '/resources/compliance/': typeof ResourcesComplianceIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminPanelIndexRoute
   '/contact': typeof ContactRoute
   '/digital-operation-theatre': typeof DigitalOperationTheatreRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -457,6 +512,9 @@ export interface FileRoutesByTo {
   '/sitemap': typeof SitemapRoute
   '/solutions': typeof SolutionsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/medical-gas-pipeline-manufacturer/$state': typeof MedicalGasPipelineManufacturerStateRoute
   '/medical-gas-pipeline-manufacturers-in/$state': typeof MedicalGasPipelineManufacturersInStateRoute
@@ -467,6 +525,8 @@ export interface FileRoutesByTo {
   '/blogs': typeof BlogsIndexRoute
   '/products': typeof ProductsIndexRoute
   '/resources': typeof ResourcesIndexRoute
+  '/admin/$section': typeof AdminPanelSectionRoute
+  '/admin/enquiries': typeof AdminPanelEnquiriesRoute
   '/products/modular-operation-theatre/$variant': typeof ProductsModularOperationTheatreVariantRoute
   '/resources/comparisons/$slug': typeof ResourcesComparisonsSlugRoute
   '/resources/compliance/$slug': typeof ResourcesComplianceSlugRoute
@@ -477,6 +537,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/digital-operation-theatre': typeof DigitalOperationTheatreRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -514,6 +575,10 @@ export interface FileRoutesById {
   '/sitemap': typeof SitemapRoute
   '/solutions': typeof SolutionsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/admin/_panel': typeof AdminPanelRouteWithChildren
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/medical-gas-pipeline-manufacturer/$state': typeof MedicalGasPipelineManufacturerStateRoute
   '/medical-gas-pipeline-manufacturers-in/$state': typeof MedicalGasPipelineManufacturersInStateRoute
@@ -524,9 +589,12 @@ export interface FileRoutesById {
   '/blogs/': typeof BlogsIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
+  '/admin/_panel/$section': typeof AdminPanelSectionRoute
+  '/admin/_panel/enquiries': typeof AdminPanelEnquiriesRoute
   '/products/modular-operation-theatre/$variant': typeof ProductsModularOperationTheatreVariantRoute
   '/resources/comparisons/$slug': typeof ResourcesComparisonsSlugRoute
   '/resources/compliance/$slug': typeof ResourcesComplianceSlugRoute
+  '/admin/_panel/': typeof AdminPanelIndexRoute
   '/resources/comparisons/': typeof ResourcesComparisonsIndexRoute
   '/resources/compliance/': typeof ResourcesComplianceIndexRoute
 }
@@ -535,6 +603,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/contact'
     | '/digital-operation-theatre'
     | '/disclaimer'
@@ -572,6 +641,9 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/solutions'
     | '/terms-and-conditions'
+    | '/admin/login'
+    | '/admin/reset-password'
+    | '/admin/setup'
     | '/blogs/$slug'
     | '/medical-gas-pipeline-manufacturer/$state'
     | '/medical-gas-pipeline-manufacturers-in/$state'
@@ -582,15 +654,19 @@ export interface FileRouteTypes {
     | '/blogs/'
     | '/products/'
     | '/resources/'
+    | '/admin/$section'
+    | '/admin/enquiries'
     | '/products/modular-operation-theatre/$variant'
     | '/resources/comparisons/$slug'
     | '/resources/compliance/$slug'
+    | '/admin/'
     | '/resources/comparisons/'
     | '/resources/compliance/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/admin'
     | '/contact'
     | '/digital-operation-theatre'
     | '/disclaimer'
@@ -628,6 +704,9 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/solutions'
     | '/terms-and-conditions'
+    | '/admin/login'
+    | '/admin/reset-password'
+    | '/admin/setup'
     | '/blogs/$slug'
     | '/medical-gas-pipeline-manufacturer/$state'
     | '/medical-gas-pipeline-manufacturers-in/$state'
@@ -638,6 +717,8 @@ export interface FileRouteTypes {
     | '/blogs'
     | '/products'
     | '/resources'
+    | '/admin/$section'
+    | '/admin/enquiries'
     | '/products/modular-operation-theatre/$variant'
     | '/resources/comparisons/$slug'
     | '/resources/compliance/$slug'
@@ -647,6 +728,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/contact'
     | '/digital-operation-theatre'
     | '/disclaimer'
@@ -684,6 +766,10 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/solutions'
     | '/terms-and-conditions'
+    | '/admin/_panel'
+    | '/admin/login'
+    | '/admin/reset-password'
+    | '/admin/setup'
     | '/blogs/$slug'
     | '/medical-gas-pipeline-manufacturer/$state'
     | '/medical-gas-pipeline-manufacturers-in/$state'
@@ -694,9 +780,12 @@ export interface FileRouteTypes {
     | '/blogs/'
     | '/products/'
     | '/resources/'
+    | '/admin/_panel/$section'
+    | '/admin/_panel/enquiries'
     | '/products/modular-operation-theatre/$variant'
     | '/resources/comparisons/$slug'
     | '/resources/compliance/$slug'
+    | '/admin/_panel/'
     | '/resources/comparisons/'
     | '/resources/compliance/'
   fileRoutesById: FileRoutesById
@@ -704,6 +793,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
   DigitalOperationTheatreRoute: typeof DigitalOperationTheatreRoute
   DisclaimerRoute: typeof DisclaimerRoute
@@ -772,6 +862,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -1033,6 +1130,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsAndConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/_panel': {
+      id: '/admin/_panel'
+      path: ''
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminPanelRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reset-password': {
+      id: '/admin/reset-password'
+      path: '/reset-password'
+      fullPath: '/admin/reset-password'
+      preLoaderRoute: typeof AdminResetPasswordRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/setup': {
+      id: '/admin/setup'
+      path: '/setup'
+      fullPath: '/admin/setup'
+      preLoaderRoute: typeof AdminSetupRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/blogs/': {
       id: '/blogs/'
       path: '/blogs'
@@ -1103,6 +1228,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesHospitalProjectConsultingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/_panel/': {
+      id: '/admin/_panel/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminPanelIndexRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/$section': {
+      id: '/admin/_panel/$section'
+      path: '/$section'
+      fullPath: '/admin/$section'
+      preLoaderRoute: typeof AdminPanelSectionRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/enquiries': {
+      id: '/admin/_panel/enquiries'
+      path: '/enquiries'
+      fullPath: '/admin/enquiries'
+      preLoaderRoute: typeof AdminPanelEnquiriesRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
     '/products/modular-operation-theatre/$variant': {
       id: '/products/modular-operation-theatre/$variant'
       path: '/products/modular-operation-theatre/$variant'
@@ -1141,9 +1287,42 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminPanelRouteChildren {
+  AdminPanelSectionRoute: typeof AdminPanelSectionRoute
+  AdminPanelEnquiriesRoute: typeof AdminPanelEnquiriesRoute
+  AdminPanelIndexRoute: typeof AdminPanelIndexRoute
+}
+
+const AdminPanelRouteChildren: AdminPanelRouteChildren = {
+  AdminPanelSectionRoute: AdminPanelSectionRoute,
+  AdminPanelEnquiriesRoute: AdminPanelEnquiriesRoute,
+  AdminPanelIndexRoute: AdminPanelIndexRoute,
+}
+
+const AdminPanelRouteWithChildren = AdminPanelRoute._addFileChildren(
+  AdminPanelRouteChildren,
+)
+
+interface AdminRouteChildren {
+  AdminPanelRoute: typeof AdminPanelRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminResetPasswordRoute: typeof AdminResetPasswordRoute
+  AdminSetupRoute: typeof AdminSetupRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminPanelRoute: AdminPanelRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminResetPasswordRoute: AdminResetPasswordRoute,
+  AdminSetupRoute: AdminSetupRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
   DigitalOperationTheatreRoute: DigitalOperationTheatreRoute,
   DisclaimerRoute: DisclaimerRoute,

@@ -568,6 +568,7 @@ export type Database = {
           company: string | null
           contact_method: string | null
           created_at: string
+          deleted_at: string | null
           email: string | null
           fbc: string | null
           fbclid: string | null
@@ -602,6 +603,7 @@ export type Database = {
           company?: string | null
           contact_method?: string | null
           created_at?: string
+          deleted_at?: string | null
           email?: string | null
           fbc?: string | null
           fbclid?: string | null
@@ -635,6 +637,7 @@ export type Database = {
           company?: string | null
           contact_method?: string | null
           created_at?: string
+          deleted_at?: string | null
           email?: string | null
           fbc?: string | null
           fbclid?: string | null

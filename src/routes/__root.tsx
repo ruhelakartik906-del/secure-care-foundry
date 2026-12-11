@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -141,7 +142,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isAdmin = false;
+  const isAdmin = useLocation({ select: (location) => /^\/admin(\/|$)/.test(location.pathname) });
   useEffect(() => { captureUtm(); }, []);
 
   return (

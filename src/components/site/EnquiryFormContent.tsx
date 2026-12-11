@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { utmParams } from "@/lib/utm";
+import { buildEnquiryRow, saveEnquiry } from "@/lib/enquiry-save";
 import { z } from "zod";
 import { modularOtOptions, products } from "@/data/products";
 import { Button } from "@/components/ui/button";
@@ -44,38 +45,43 @@ export function EnquiryForm({ source = "enquiry", defaultProduct = "", variant =
     setServerError("");
     const d = parsed.data;
     const utm = utmParams();
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/unicaremedical2023@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `New Enquiry: ${d.product || "General"} — ${d.name}`,
-          _template: "table",
-          _captcha: "false",
-          _honey: raw["_honey"] || "",
-          "Form Name": source,
-          "Page URL": window.location.href,
-          "Submitted At": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-          "State": d.state || "-",
-          "Quantity": d.quantity || "-",
-          Name: d.name,
-          Phone: d.phone,
-          Email: d.email || "-",
-          "Hospital / Company": d.company || "-",
-          "City / Location": d.city || "-",
-          "Product / Requirement": d.product || "-",
-          "Project Type": d.requirement || "-",
-          Message: d.message || "-",
-          "Preferred Contact": d.contact_method || "-",
-          "Source Page": window.location.pathname,
-          "UTM Source": utm.utm_source || "-",
-          "UTM Medium": utm.utm_medium || "-",
-          "UTM Campaign": utm.utm_campaign || "-",
-        }),
-      });
-      const out = await res.json().catch(() => null);
-      if (!res.ok || !out || (out.success !== true && out.success !== "true")) throw new Error("send failed");
-    } catch {
+    const honey = raw["_honey"] || "";
+    const sendEmail = async () => {
+        const res = await fetch("https://formsubmit.co/ajax/unicaremedical2023@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `New Enquiry: ${d.product || "General"} — ${d.name}`,
+            _template: "table",
+            _captcha: "false",
+            _honey: honey,
+            "Form Name": source,
+            "Page URL": window.location.href,
+            "Submitted At": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+            "State": d.state || "-",
+            "Quantity": d.quantity || "-",
+            Name: d.name,
+            Phone: d.phone,
+            Email: d.email || "-",
+            "Hospital / Company": d.company || "-",
+            "City / Location": d.city || "-",
+            "Product / Requirement": d.product || "-",
+            "Project Type": d.requirement || "-",
+            Message: d.message || "-",
+            "Preferred Contact": d.contact_method || "-",
+            "Source Page": window.location.pathname,
+            "UTM Source": utm.utm_source || "-",
+            "UTM Medium": utm.utm_medium || "-",
+            "UTM Campaign": utm.utm_campaign || "-",
+          }),
+        });
+        const out = await res.json().catch(() => null);
+        if (!res.ok || !out || (out.success !== true && out.success !== "true")) throw new Error("send failed");
+    };
+    // The email and the stored copy are independent: one failing never stops the other.
+    const saveCopy = honey ? Promise.reject(new Error("skipped")) : saveEnquiry(buildEnquiryRow(d, { source, pageUrl: window.location.href, tracking: utm }));
+    const [emailed, saved] = await Promise.allSettled([sendEmail(), saveCopy]);
+    if (emailed.status === "rejected" && saved.status === "rejected") {
       setStatus("idle");
       setServerError("Something went wrong while sending. Please try again or call us directly.");
       return;

@@ -10,11 +10,14 @@
     { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
     { "key": "X-Content-Type-Options", "value": "nosniff" },
     { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-  ] }],
+  ] }, { "source": "/admin/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }, { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }],
   "redirects": [
     { "source": "/products/modular-operation-theatre/hospital-modular-ot", "destination": "/products/modular-operation-theatre", "statusCode": 301 },
     { "source": "/projects", "destination": "/products", "permanent": true },
-    { "source": "/(blog|admin|reset-password)/:path*", "destination": "/", "permanent": true },
-    { "source": "/(blog|admin|reset-password)", "destination": "/", "permanent": true }
+    { "source": "/(blog|reset-password)/:path*", "destination": "/", "permanent": true },
+    { "source": "/(blog|reset-password)", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/admin/:path*", "destination": "/admin/index.html" }
   ]
 }

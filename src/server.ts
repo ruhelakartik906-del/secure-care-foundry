@@ -60,6 +60,12 @@ const CANONICAL_HOST = "www.unicaremedicalsolutions.com";
 const permanent = (to: string, code = 301) => new Response(null, { status: code, headers: { location: to, "cache-control": "public, max-age=3600" } });
 
 
+function withHeader(response: Response, name: string, value: string): Response {
+  const headers = new Headers(response.headers);
+  headers.set(name, value);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 const siteServer = {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
@@ -76,7 +82,7 @@ const siteServer = {
       }
 
       if (url.pathname === "/robots.txt") {
-        const txt = `User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /private/\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
+        const txt = `User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /admin\nDisallow: /private/\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
         return new Response(txt, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
       }
       if (url.pathname === "/sitemap.xml" || url.pathname === "/sitemap-index.xml") {
@@ -95,11 +101,13 @@ const siteServer = {
         if (flat && locations.some((l) => l.slug === flat[2])) return permanent(`/${flat[1]}-manufacturers-in/${flat[2]}`);
         const singular = url.pathname.match(/^\/(modular-operation-theatre|medical-gas-pipeline)-manufacturer\/([a-z-]+)$/);
         if (singular) return permanent(`/${singular[1]}-manufacturers-in/${singular[2]}`);
-        if (/^\/(blog|admin|reset-password)(\/|$)/.test(url.pathname)) return new Response(null, { status: 301, headers: { location: url.pathname.startsWith("/blog") ? "/" : "/" } });
+        if (/^\/(blog|reset-password)(\/|$)/.test(url.pathname)) return new Response(null, { status: 301, headers: { location: "/" } });
       }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      const normalized = await normalizeCatastrophicSsrResponse(response);
+      const rendered = await normalizeCatastrophicSsrResponse(response);
+      // The admin section is client-rendered and must never be indexed on any host.
+      const normalized = /^\/admin(\/|$)/.test(url.pathname) ? withHeader(rendered, "X-Robots-Tag", "noindex, nofollow") : rendered;
       if (!prerendering && !canIndexHost(url.hostname)) {
         const headers = new Headers(normalized.headers);
         headers.set("X-Robots-Tag", "noindex, nofollow");
