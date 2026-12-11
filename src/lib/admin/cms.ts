@@ -11,7 +11,11 @@ export const slugify = (text: string) => text.toLowerCase().normalize("NFKD").re
 export const formatWhen = (iso: string | null) => (iso ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }).format(new Date(iso)) : "—");
 
 /** Throws a plain-language error for any failed database call. */
-export function must<T>(result: { data: T; error: { message: string; code?: string } | null }, what: string): T {
+export function must<T>(result: { data: T; error: { message: string; code?: string } | null }, what: string): NonNullable<T> {
+  return maybe(result, what) as NonNullable<T>;
+}
+/** Like must, for reads that may find nothing. */
+export function maybe<T>(result: { data: T; error: { message: string; code?: string } | null }, what: string): T {
   if (result.error) {
     if (result.error.code === "23505") throw new Error(`${what}: this address or name is already in use.`);
     if (result.error.code === "42501") throw new Error(`${what}: your account is not allowed to do this.`);
@@ -103,3 +107,8 @@ export async function listMedia(): Promise<(MediaRow & { preview: string | null 
   const urls = await signedMediaUrls(rows.map((row) => row.path));
   return rows.map((row) => ({ ...row, preview: urls[row.path] ?? null }));
 }
+
+export const categoriesQuery = {
+  queryKey: ["admin", "categories"],
+  queryFn: async () => must(await supabase.from("blog_categories").select("id, name, slug, sort_order").order("sort_order").order("name"), "Loading categories"),
+};

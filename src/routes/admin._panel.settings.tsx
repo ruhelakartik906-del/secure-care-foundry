@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { AdminError, adminField, adminLabel } from "@/components/admin/AuthCard";
 import { AdminPage, AdminsOnly, liveNote } from "@/components/admin/ui";
 import { supabase } from "@/integrations/supabase/client";
-import { errorText, must } from "@/lib/admin/cms";
+import { errorText, maybe, must } from "@/lib/admin/cms";
 
 export const Route = createFileRoute("/admin/_panel/settings")({ component: SettingsPage, errorComponent: () => <AdminError /> });
 
@@ -19,7 +19,7 @@ const AREAS = [["office_address", "Office address"], ["works_address", "Works ad
 const CODES = [["gsc_verification", "Google Search Console verification code"], ["bing_verification", "Bing verification code (optional)"], ["ga4_id", "Google Analytics ID (G-XXXXXXX, optional)"]] as const;
 type Form = Record<string, string>;
 
-const query = { queryKey: ["admin", "settings"], queryFn: async () => must(await supabase.from("cms_site_settings").select("*").eq("id", "main").maybeSingle(), "Loading settings") };
+const query = { queryKey: ["admin", "settings"], queryFn: async () => maybe(await supabase.from("cms_site_settings").select("*").eq("id", "main").maybeSingle(), "Loading settings") };
 
 function SettingsPage() {
   const { admin } = Route.useRouteContext();

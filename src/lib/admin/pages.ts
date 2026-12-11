@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
-import { must } from "@/lib/admin/cms";
+import { maybe, must } from "@/lib/admin/cms";
 import type { PageInfo } from "@/lib/admin/registry";
 import type { Override } from "@/lib/cms/paths";
 
@@ -11,14 +11,14 @@ export async function loadPageOverrides(info: PageInfo): Promise<OverrideMap> {
   const result = info.table === "cms_products" ? await supabase.from("cms_products").select("overrides").eq("slug", info.slug).maybeSingle()
     : info.table === "cms_locations" ? await supabase.from("cms_locations").select("overrides").eq("slug", info.slug).maybeSingle()
     : await supabase.from("cms_pages").select("overrides").eq("slug", info.slug).maybeSingle();
-  const row = must(result, "Loading the page");
+  const row = maybe(result, "Loading the page");
   return (row?.overrides ?? {}) as unknown as OverrideMap;
 }
 
 export async function savePageOverrides(info: PageInfo, overrides: OverrideMap, data: unknown): Promise<void> {
   if (info.locked) throw new Error("This page is locked and cannot be edited.");
-  const o = overrides as unknown as Json;
-  const d = data as Json;
+  const o = overrides as unknown as NonNullable<Json>;
+  const d = (data ?? {}) as NonNullable<Json>;
   const dflt = info.defaults;
   if (info.table === "cms_products") {
     must(await supabase.from("cms_products").upsert({ slug: info.slug, name: dflt["name"] ?? info.title, short_name: dflt["short_name"] ?? info.title, category: dflt["category"] ?? "", status: "published", overrides: o, data: d }, { onConflict: "slug" }), "Saving the page");

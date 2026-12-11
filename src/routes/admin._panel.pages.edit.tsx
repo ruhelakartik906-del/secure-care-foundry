@@ -98,7 +98,7 @@ function Editor({ path }: { path: string }) {
   }
 
   return (
-    <AdminPage title={info.title} intro={info.locked ? undefined : liveNote} actions={<>
+    <AdminPage title={info.title} {...(info.locked ? {} : { intro: liveNote })} actions={<>
       <Button asChild variant="outline" className="rounded-sm"><a href={path} target="_blank" rel="noopener noreferrer">View page</a></Button>
       {info.locked ? null : <><Button type="button" variant="outline" className="rounded-sm" disabled={busy} onClick={reset}>Reset to built-in text</Button><Button type="button" className="rounded-sm" disabled={busy} onClick={save}>{busy ? "Saving…" : "Save page"}</Button></>}
     </>}>

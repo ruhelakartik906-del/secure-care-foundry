@@ -6,14 +6,9 @@ import { Button } from "@/components/ui/button";
 import { AdminError, adminField, adminLabel } from "@/components/admin/AuthCard";
 import { AdminPage, td, th } from "@/components/admin/ui";
 import { supabase } from "@/integrations/supabase/client";
-import { errorText, must, slugify } from "@/lib/admin/cms";
+import { categoriesQuery, errorText, must, slugify } from "@/lib/admin/cms";
 
 export const Route = createFileRoute("/admin/_panel/categories")({ component: Categories, errorComponent: () => <AdminError /> });
-
-export const categoriesQuery = {
-  queryKey: ["admin", "categories"],
-  queryFn: async () => must(await supabase.from("blog_categories").select("id, name, slug, sort_order").order("sort_order").order("name"), "Loading categories"),
-};
 
 function Categories() {
   const { admin } = Route.useRouteContext();

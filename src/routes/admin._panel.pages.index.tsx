@@ -32,7 +32,7 @@ function PagesList() {
   const head = (type && TYPES[type]) || { title: "Pages", intro: "Every public page of the website. Open one to edit its text sections, headings, images and search details. Blog posts are edited under Blogs." };
   return (
     <AdminPage title={head.title} intro={head.intro}>
-      <div className="max-w-md"><label htmlFor="page-search" className="sr-only">Search pages</label><input id="page-search" type="search" placeholder="Search by name or address" value={q} onChange={(e) => navigate({ to: ".", search: (prev) => ({ ...prev, q: e.target.value || undefined }), replace: true })} className={adminField} /></div>
+      <div className="max-w-md"><label htmlFor="page-search" className="sr-only">Search pages</label><input id="page-search" type="search" placeholder="Search by name or address" value={q} onChange={(e) => navigate({ to: ".", search: (prev) => { const { q: _q, ...rest } = prev; return e.target.value ? { ...rest, q: e.target.value } : rest; }, replace: true })} className={adminField} /></div>
       <p className="mt-3 text-sm text-muted-foreground">{rows.length} {rows.length === 1 ? "page" : "pages"}</p>
       <div className="mt-3 overflow-x-auto border border-border bg-card">
         <table className="w-full">

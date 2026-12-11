@@ -14,7 +14,7 @@ import type { BlogSection } from "@/data/blogs";
 import { products } from "@/data/products";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
-import { categoriesQuery, displayHtml, errorText, must, sectionsToHtml, signedMediaUrls, mediaPathOf, slugify, storeHtml, type Faq } from "@/lib/admin/cms";
+import { categoriesQuery, displayHtml, errorText, maybe, must, sectionsToHtml, signedMediaUrls, mediaPathOf, slugify, storeHtml, type Faq } from "@/lib/admin/cms";
 
 export const Route = createFileRoute("/admin/_panel/blogs/$id")({ component: BlogEditorPage, errorComponent: () => <AdminError /> });
 
@@ -40,7 +40,7 @@ function BlogEditor({ id }: { id: string }) {
   const post = useQuery({
     queryKey: ["admin", "blog", id], enabled: !isNew,
     queryFn: async () => {
-      const row = must(await supabase.from("cms_blog_posts").select("*").eq("id", id).maybeSingle(), "Loading the post");
+      const row = maybe(await supabase.from("cms_blog_posts").select("*").eq("id", id).maybeSingle(), "Loading the post");
       if (!row) return null;
       const stored = row.content_html ?? sectionsToHtml((Array.isArray(row.content) ? row.content : []) as unknown as BlogSection[]);
       const imagePath = row.featured_image_url ? mediaPathOf(row.featured_image_url) : null;
@@ -97,7 +97,7 @@ function BlogEditor({ id }: { id: string }) {
       const keepBody = !bodyDirty && original && original.content_html === null;
       const values = {
         title: form.title.trim(), slug: form.slug, excerpt: form.excerpt.trim(), category: form.category, author: form.author.trim() || blank.author,
-        featured_image_url: form.image || null, featured_image_alt: form.imageAlt.trim() || null, faqs: form.faqs.filter((f) => f.q.trim() && f.a.trim()).map((f) => ({ q: f.q.trim(), a: f.a.trim() })) as unknown as Json,
+        featured_image_url: form.image || null, featured_image_alt: form.imageAlt.trim() || null, faqs: form.faqs.filter((f) => f.q.trim() && f.a.trim()).map((f) => ({ q: f.q.trim(), a: f.a.trim() })) as unknown as NonNullable<Json>,
         related_product_slugs: form.related, meta_title: form.metaTitle.trim() || null, meta_description: form.metaDescription.trim() || null, canonical_url: form.canonical.trim() || null,
         robots_index: !form.noindex, published_at: publishAt, status: form.status, ...(keepBody ? {} : { content_html: storeHtml(form.html) }),
       };
@@ -177,7 +177,6 @@ function BlogEditor({ id }: { id: string }) {
             <div><label htmlFor="b-status" className={adminLabel}>Status</label><select id="b-status" value={form.status} onChange={(e) => set({ status: e.target.value === "published" ? "published" : "draft" })} className={adminField}><option value="draft">Draft</option><option value="published">Published</option></select></div>
             <div><label htmlFor="b-date" className={adminLabel}>Publish date</label><input id="b-date" type="datetime-local" value={form.publishAt} onChange={(e) => set({ publishAt: e.target.value })} className={adminField} /></div>
             {scheduled ? <p className="text-xs text-amber-800">Scheduled: this post appears with the first website publish after this date.</p> : null}
-            {!admin.isStaff ? null : <p className="text-xs text-muted-foreground">Published posts appear on the website after the next “Publish website”.</p>}
           </section>
           <section className={`${card} space-y-4`}>
             <h2 className="font-display text-lg font-semibold">Details</h2>

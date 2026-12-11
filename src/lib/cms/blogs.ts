@@ -3,7 +3,7 @@ type Post = { slug: string; publishedAt: string; sections: unknown[]; html?: str
 /** Drops null/empty fields the database sends so a dashboard post has the same shape as a built-in one. */
 function tidy<T extends Post>(post: T): T {
   const out = {} as Record<string, unknown>;
-  for (const [key, value] of Object.entries(post)) {
+  for (const [key, value] of Object.entries(post as Record<string, unknown>)) {
     if (value === null || value === undefined || value === "" || value === false) continue;
     if (Array.isArray(value) && value.length === 0 && key !== "sections") continue;
     out[key] = value;
