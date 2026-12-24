@@ -79,7 +79,7 @@ export const pageLastModified: Readonly<Record<string, string>> = {
     ...cities.map(cityPath),
   ].map((path) => [path, "2026-11-24"])),
   // December 24: target-page keyword brief (title, description, supplier and why-choose sections, FAQs, schema).
-  "/products/modular-operation-theatre": "2026-12-24",
+  ...{ "/products/modular-operation-theatre": "2026-12-24" },
 };
 
 // Dates of dashboard edits (each row's own last-saved date, never the build time).
