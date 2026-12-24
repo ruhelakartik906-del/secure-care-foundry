@@ -13,11 +13,11 @@ import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Phone } from "lucide-react";
 import { ResponsiveImage } from "@/components/site/ResponsiveImage";
 import { seo, breadcrumbSchema } from "@/lib/seo";
-import { productSchema } from "@/lib/structured-data";
+import { productSchema, organizationSchema, organizationId } from "@/lib/structured-data";
 import { otCities, cityPath } from "@/data/cities";
 import { getCompliance, comparisons } from "@/data/resources";
 import { locations } from "@/data/locations";
-import { otIntro, otDefinition, otVsConventional, supplierChecklist, priceFactorsText, otFaqs } from "@/data/modular-ot-keywords";
+import { otIntro, otDefinition, otVsConventional, supplierChecklist, priceFactorsText, otFaqs, otSuppliersIndia, otMainStates, whyUnicareOt } from "@/data/modular-ot-keywords";
 const otHeroSrc = "/images/modular-ot-hero.webp";
 const otSupportSrc = "/images/modular-ot-room.webp";
 const lafDiffuserSrc = "/images/perforated-cleanroom-ceiling-air-diffuser.webp";
@@ -38,8 +38,10 @@ export const Route = createFileRoute("/products/$slug")({
     if (!p) return { meta: [{ title: "Product not found" }, { name: "robots", content: "noindex" }] };
     const path = `/products/${p.slug}`;
     const s = seo(titleOverrides[p.slug] ?? `${p.name} Manufacturer & Installation | Unicare`, descOverrides[p.slug] ?? p.short, path, "product");
-    const productLd = { type: "application/ld+json", children: JSON.stringify(productSchema(p, path)) };
-    return { ...s, scripts: [breadcrumbSchema([{ name: "Products", path: "/products" }, { name: p.name, path }]), productLd, faqSchema(p.slug === "modular-operation-theatre" ? otFaqs : getLongForm(p.slug)?.faqs ?? p.faqs)] };
+    const isOt = p.slug === "modular-operation-theatre";
+    const productLd = { type: "application/ld+json", children: JSON.stringify(isOt ? { ...productSchema(p, path), manufacturer: { "@id": organizationId } } : productSchema(p, path)) };
+    const orgLd = isOt ? [{ type: "application/ld+json", children: JSON.stringify(organizationSchema()) }] : [];
+    return { ...s, scripts: [breadcrumbSchema([{ name: "Products", path: "/products" }, { name: p.name, path }]), productLd, ...orgLd, faqSchema(p.slug === "modular-operation-theatre" ? otFaqs : getLongForm(p.slug)?.faqs ?? p.faqs)] };
   },
   component: ProductPage,
 });
@@ -302,15 +304,24 @@ function LafLongForm() {
   );
 }
 
-const topOtStates = ["uttar-pradesh", "maharashtra", "bihar", "west-bengal", "madhya-pradesh", "tamil-nadu", "rajasthan", "karnataka", "gujarat", "delhi"];
+const topOtStates = ["bihar", "west-bengal", "madhya-pradesh", "tamil-nadu", "karnataka"];
+const stateBySlug = (slugs: string[]) => slugs.map((slug) => locations.find((l) => l.slug === slug)).filter((l): l is NonNullable<typeof l> => Boolean(l));
 
 function OtSuppliersAcrossIndia() {
-  const list = topOtStates.map((slug) => locations.find((l) => l.slug === slug)).filter((l): l is NonNullable<typeof l> => Boolean(l));
+  const main = stateBySlug(otMainStates);
+  const list = stateBySlug(topOtStates);
   return (
-    <section aria-labelledby="ot-suppliers-india">
-      <h2 id="ot-suppliers-india">Modular OT Suppliers Across India</h2>
-      <p>We manufacture modular OT panels and systems at our Faridabad works and supply and install them for hospitals in many states. Each state page explains how surveys, delivery and installation are planned for projects there.</p>
-      <ul className="grid gap-2 sm:grid-cols-2">{list.map((l) => <li key={l.slug}><Link to="/modular-operation-theatre-manufacturers-in/$state" params={{ state: l.slug }}>Modular OT manufacturers in {l.name}</Link></li>)}</ul>
-    </section>
+    <>
+      <section aria-labelledby="ot-suppliers-india">
+        <h2 id="ot-suppliers-india">Modular OT Suppliers Across India</h2>
+        {otSuppliersIndia.map((t) => <p key={t}>{t}</p>)}
+        <p>Our main state pages are {main.map((l, i) => <span key={l.slug}>{i ? (i === main.length - 1 ? " and " : ", ") : ""}<Link to="/modular-operation-theatre-manufacturers-in/$state" params={{ state: l.slug }}>{l.name}</Link></span>)}. More states we supply:</p>
+        <ul className="grid gap-2 sm:grid-cols-2">{list.map((l) => <li key={l.slug}><Link to="/modular-operation-theatre-manufacturers-in/$state" params={{ state: l.slug }}>Modular OT manufacturers in {l.name}</Link></li>)}</ul>
+      </section>
+      <section aria-labelledby="why-unicare-ot">
+        <h2 id="why-unicare-ot">Why Choose Unicare as Your Modular OT Manufacturer</h2>
+        <ul>{whyUnicareOt.map((t) => <li key={t}>{t}</li>)}</ul>
+      </section>
+    </>
   );
 }

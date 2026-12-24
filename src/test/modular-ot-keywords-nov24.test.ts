@@ -16,7 +16,7 @@ describe("Modular OT keyword brief (Nov 24)", () => {
   it("opens with a roughly 50-word definition and has 6 FAQs", () => {
     expect(words(otDefinition).length).toBeGreaterThanOrEqual(45);
     expect(words(otDefinition).length).toBeLessThanOrEqual(55);
-    expect(otFaqs).toHaveLength(6);
+    expect(otFaqs).toHaveLength(9);
   });
   it("starts the Delhi intro with the requested phrase", () => {
     expect(delhiIntro.startsWith("Modular operation theatre manufacturers in Delhi")).toBe(true);

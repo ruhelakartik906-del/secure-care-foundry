@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { getLocation } from "@/data/locations";
-import { LocationPage, locationFaqs, locationTitle } from "@/components/site/LocationPage";
+import { LocationPage, locationFaqs, locationHeadTitle } from "@/components/site/LocationPage";
 import { breadcrumbSchema, seo } from "@/lib/seo";
 import { faqSchema } from "@/components/site/common";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/modular-operation-theatre-manufacturers-i
     const location = loaderData && getLocation(loaderData.state);
     if (!location) return { meta: [{ title: "Location not found" }, { name: "robots", content: "noindex" }] };
     const path = `/modular-operation-theatre-manufacturers-in/${location.slug}`;
-    return { ...seo(`${locationTitle("modular-operation-theatre", location)} | Unicare`, `Modular OT design, manufacturing, installation and project quotations for hospitals in ${location.name}.`, path), scripts: [breadcrumbSchema([{ name: "Locations", path: "/locations" }, { name: location.name, path }]), faqSchema(locationFaqs("modular-operation-theatre", location))] };
+    return { ...seo(`${locationHeadTitle("modular-operation-theatre", location)}`, `Modular OT design, manufacturing, installation and project quotations for hospitals in ${location.name}.`, path), scripts: [breadcrumbSchema([{ name: "Locations", path: "/locations" }, { name: location.name, path }]), faqSchema(locationFaqs("modular-operation-theatre", location))] };
   },
   component: () => { const { state } = Route.useLoaderData(); const location = getLocation(state); return location ? <LocationPage productSlug="modular-operation-theatre" location={location} /> : null; },
 });

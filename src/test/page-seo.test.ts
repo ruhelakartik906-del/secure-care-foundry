@@ -3,7 +3,8 @@ import { pageSeo } from "@/data/page-seo";
 import { seo } from "@/lib/seo";
 
 describe("Task 4 metadata limits", () => {
-  it.each(Object.entries(pageSeo).filter(([, copy]) => copy.title))("keeps the requested title under 60 characters for %s", (_path, copy) => {
+  // The main modular OT title is company-specified word for word (Dec 24) and exceeds 60 characters.
+  it.each(Object.entries(pageSeo).filter(([path, copy]) => copy.title && path !== "/products/modular-operation-theatre"))("keeps the requested title under 60 characters for %s", (_path, copy) => {
     expect(copy.title?.length).toBeLessThan(60);
   });
   it.each(Object.entries(pageSeo).filter(([, copy]) => copy.description))("keeps descriptions within 140–155 characters for %s", (_path, copy) => {

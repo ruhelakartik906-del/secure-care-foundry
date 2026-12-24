@@ -4,7 +4,7 @@
  * Cost figures reuse the indicative ranges already published in the modular OT cost guide.
  */
 export const otIntro =
-  "Unicare Medical Solutions is among the modular operation theatre manufacturers that design, make and install complete theatres for Indian hospitals. A modular operation theatre is a pre-engineered surgical environment built from factory-made wall and ceiling panels, integrated with HVAC, laminar air flow, medical gas, lighting and control systems. As modular OT suppliers with our own works in Faridabad, we plan, manufacture and install modular OTs for new hospitals and for upgrades of existing theatres.";
+  "Unicare Medical Solutions is among the modular operation theatre manufacturers that design, make and install complete theatres for Indian hospitals. A modular operation theatre is a pre-engineered surgical environment built from factory-made wall and ceiling panels, integrated with HVAC, laminar air flow, medical gas, lighting and control systems. As a modular OT manufacturer and one of the modular OT suppliers with our own works in Faridabad, we plan, manufacture and install modular OTs for new hospitals and for upgrades of existing theatres.";
 
 export const otDefinition =
   "A modular operation theatre (modular OT) is a surgical room built from factory-made, joint-sealed wall and ceiling panels instead of plastered brick. Air handling, laminar air flow, medical gas outlets, lighting, doors and controls are integrated into the panel system, giving a clean, smooth and easily maintained theatre.";
@@ -44,6 +44,9 @@ export const otFaqs = [
   { q: "How long does modular OT installation take?", a: "It depends on the room size, the number of theatres and how ready the site is. Because panels are made in the factory, site work is mostly assembly; a schedule is shared after the site survey and drawing approval." },
   { q: "What are the NABH requirements for a modular OT?", a: "NABH accreditation looks at the hospital as a whole, including infection control, air quality, safety and documentation in the OT. We plan surfaces, airflow interfaces and gas systems with these requirements in mind and hand over test records; assessment itself is done by NABH." },
   { q: "Is a modular OT better than a conventional OT?", a: "For most hospitals, yes: smooth panels are easier to clean, services are integrated in one plan and site work is faster and cleaner. A conventional OT may still suit some buildings, so the choice is discussed after the survey." },
+  { q: "Who are the leading modular operation theatre manufacturers in India?", a: "India has many modular operation theatre manufacturers, so hospitals should compare them on their own manufacturing, complete scope, drawings and bill of quantities, testing records and after-installation support rather than on name alone. Unicare Medical Solutions is a modular OT manufacturer with its own works in Ballabhgarh, Faridabad and an office in Ghaziabad, and designs, manufactures and installs complete theatres." },
+  { q: "Do you supply modular OT across India?", a: "Yes. Panels and systems are made at our Faridabad works and sent by road to project sites, and our team surveys, installs and hands over theatres for hospitals in many states. Our state and city pages explain how projects are planned in each area." },
+  { q: "What does a modular OT supplier provide?", a: "A complete supply covers wall and ceiling panels, hermetic doors, the laminar air flow unit, the surgeon control panel, medical gas outlets, lights and pendants, together with layout drawings, a bill of quantities, installation, testing and handover documents. Ask each supplier to state in writing what is included." },
   { q: "Which materials are used for modular OT panels: HPL, PPGI, SS or glass?", a: "Common options are powder-coated PPGI (galvanised steel), HPL (high-pressure laminate), stainless steel and glass panels. Each differs in durability, look and cost; the material is chosen per project and stated in the quotation." },
 ];
 
@@ -74,3 +77,22 @@ export const ghaziabadWhy = {
   areas: ["Indirapuram", "Vaishali", "Raj Nagar", "Kaushambi", "Hapur", "Modinagar"],
   mapCaption: "Visit our Ghaziabad office by appointment.",
 };
+
+/** Dec 24 brief: supplier coverage and reasons to choose, using only facts already published on the site. */
+export const otSuppliersIndia = [
+  "Unicare Medical Solutions works as modular OT suppliers for hospitals, nursing homes, medical colleges and healthcare contractors across India. Projects are coordinated from our office in Ghaziabad, Uttar Pradesh, and wall and ceiling panels, frames and systems are manufactured at our works in Ballabhgarh, Faridabad, Haryana. From there, material travels by road, flat-packed with edge protection, to the project site, where our team carries out installation, testing and handover.",
+  "Because the theatre is planned as one project, the same supply can include the wider product range a hospital needs around the OT: laminar air flow units, hermetic OT doors, OT pendants, LED surgical lights, pass boxes, surgical scrub sink stations and the medical gas pipeline system with its outlets, alongside modular ICU and NICU fit-outs. One supplier then answers for how the room, the air and the gases fit together.",
+  "Every project starts with a requirement discussion and a site survey, followed by layout drawings and a project-specific quotation. Each state page explains how surveys, delivery and installation are planned for projects there.",
+];
+export const otMainStates = ["uttar-pradesh", "delhi", "haryana", "rajasthan", "maharashtra", "gujarat"];
+export const whyUnicareOt = [
+  "Own manufacturing works in Ballabhgarh, Faridabad, where panels and frames are made.",
+  "Office in Ghaziabad for design meetings, sample reviews and project coordination.",
+  "One team from concept and site survey to installation, testing and handover.",
+  "Modular OT, laminar air flow, medical gas pipeline and hospital infrastructure from one supplier.",
+  "Layout drawings and a line-by-line bill of quantities with a project-specific quotation, so the scope is clear before order.",
+  "Documented testing before handover; turnkey projects carry an 18 to 24 month warranty with AMC support afterwards.",
+];
+/** Anchor text for links to the main modular OT page, varied across state and city pages. */
+export const otPageAnchors = ["modular operation theatre manufacturers", "modular OT manufacturers & suppliers", "modular OT suppliers in India"] as const;
+export const otPageAnchor = (index: number) => otPageAnchors[(index < 0 ? 0 : index) % otPageAnchors.length] ?? otPageAnchors[0];

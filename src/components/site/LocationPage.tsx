@@ -10,11 +10,18 @@ import { EnquiryForm } from "./EnquiryForm";
 import { useEnquiry } from "./EnquiryDialog";
 import { stateLocal } from "@/data/state-local";
 import { stateOtExtra } from "@/data/state-ot-extra";
-import { delhiIntro, delhiZones, delhiDelivery, delhiNcr } from "@/data/modular-ot-keywords";
+import { delhiIntro, delhiZones, delhiDelivery, delhiNcr, otPageAnchor } from "@/data/modular-ot-keywords";
 import { cities, cityPath } from "@/data/cities";
 
 export const locationTitle = (productSlug: string, l: Location) =>
   productSlug === "modular-operation-theatre" ? `${l.name} Modular OT Manufacturers` : `${getProduct(productSlug)?.keyword ?? "Hospital Infrastructure"} Manufacturers in ${l.name}`;
+
+/** Browser title for a state page (Dec 24 brief): long form for modular OT; the brand suffix is dropped when it would pass 60 characters. */
+export const locationHeadTitle = (productSlug: string, l: Location) => {
+  if (productSlug !== "modular-operation-theatre") return `${locationTitle(productSlug, l)} | Unicare`;
+  const base = `Modular Operation Theatre Manufacturers in ${l.name}`;
+  return `${base} | Unicare`.length > 60 ? base : `${base} | Unicare`;
+};
 
 export const locationFaqs = (productSlug: string, l: Location) => {
   const p = getProduct(productSlug);
@@ -89,6 +96,7 @@ export function LocationPage({ productSlug, location: l }: { productSlug: string
               "{p.name} installed in {l.name} – Unicare". Do not use stock or AI images. */}
           <h2>{p.shortName} solutions in {l.name}</h2>
           <p>{locationLead(l)} Unicare Medical Solutions supports hospitals, nursing homes, medical colleges and healthcare contractors in {l.name} with {lc(p.name)} projects — from requirement discussion and site assessment to manufacturing, installation and handover.</p>
+          {productSlug === "modular-operation-theatre" && <p>For panel systems, finishes and the full scope, see our main page for <Link to="/products/$slug" params={{ slug: "modular-operation-theatre" }}>{otPageAnchor(locations.indexOf(l))}</Link>.</p>}
           <StateSection productSlug={productSlug} l={l} />
           {isDelhiOt && <>
             <h2>Delhi hospital zones we serve</h2>

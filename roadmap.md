@@ -42,3 +42,5 @@
 - [x] Add the company-supplied Google Search Console verification meta tag to every page head; verify in preview and built HTML.
 - [x] Publish the company-supplied Laminar Air-Flow System wording verbatim on the Laminar Air Flow product page; verify exact text renders.
 - [ ] Deploy the verification tag to the live origin, then complete verification in Search Console.- [x] Oct 28 content brief (9 tasks): expand Modular OT, wall/ceiling panels, HVAC, electrical, doors, pass box, MGPS, AGSS, pendant, scrub, OT light pages with company-supplied verbatim text; create /products/ot-table, /modular-ot-flooring, /ot-accessories, /digital-operation-theatre, /services/hospital-project-consulting; update /about; sitemap lastmod 2026-10-28; /products/laminar-air-flow untouched; final report with word counts and string sweep.
+
+- [ ] Dec 24 Modular OT target-page brief: title/description, supplier and why-choose sections, 3 new FAQs, Product + Organization schema, links from state/city/home pages, long state titles on all 24 state pages (drop " | Unicare" over 60 chars; H1s unchanged), sitemap lastmod 2026-12-24; compare build and report.

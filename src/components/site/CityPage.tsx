@@ -9,7 +9,7 @@ import { PageHero, Faqs, faqSchema, CtaBand } from "./common";
 import { EnquiryForm } from "./EnquiryForm";
 import { seo, breadcrumbSchema } from "@/lib/seo";
 import { absUrl } from "@/lib/site-url";
-import { ghaziabadWhy } from "@/data/modular-ot-keywords";
+import { ghaziabadWhy, otPageAnchor } from "@/data/modular-ot-keywords";
 
 export const cityHead = (c: City) => {
   const path = cityPath(c);
@@ -57,10 +57,11 @@ export function CityPage({ c }: { c: City }) {
         {/* Real local project photos can be added here once the company supplies them. */}
         <h2 className="text-2xl font-bold text-foreground">{mgps ? `Medical Gas Pipeline Solutions in ${c.name}` : `Modular OT Solutions in ${c.name}`}</h2>
         <p className="mt-3">{c.context}</p>
+        {!mgps && <p className="mt-3">For panel systems, finishes and full scope details, see our main page for <Link to="/products/$slug" params={{ slug: "modular-operation-theatre" }} className="text-brand-blue underline">{otPageAnchor(otCities.findIndex((x) => x.slug === c.slug))}</Link>.</p>}
         {c.local.map((t) => <p key={t} className="mt-3">{t}</p>)}
         {mgps
           ? <p className="mt-3">For system components and gases, see our <Link to="/products/$slug" params={{ slug: "medical-gas-pipeline-system" }} className="text-brand-blue underline">medical gas pipeline system</Link> page and the <Link to="/products/$slug" params={{ slug: "manifold-room-system" }} className="text-brand-blue underline">manifold room system</Link>.</p>
-          : <p className="mt-3">For panel systems, finishes and full scope details, see our main page for <Link to="/products/$slug" params={{ slug: "modular-operation-theatre" }} className="text-brand-blue underline">modular operation theatre manufacturers</Link>.</p>}
+          : null}
         {c.slug === "ghaziabad" && <>
           <H>{ghaziabadWhy.heading}</H>
           {ghaziabadWhy.paragraphs.map((t) => <p key={t} className="mt-3">{t}</p>)}
