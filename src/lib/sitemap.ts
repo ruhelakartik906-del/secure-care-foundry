@@ -15,7 +15,6 @@ export const sitemapExcludedPaths: readonly string[] = ["/search", "/page-not-fo
 // These pages gained new internal navigation content in the October 24 technical SEO revision.
 export const pageLastModified: Readonly<Record<string, string>> = {
   // Pages changed or created in the October 28 company content brief.
-  "/products/modular-operation-theatre": "2026-10-28",
   "/modular-ot-wall-panels": "2026-10-28",
   "/modular-ot-ceiling": "2026-10-28",
   "/operation-theatre-hvac-system": "2026-10-28",

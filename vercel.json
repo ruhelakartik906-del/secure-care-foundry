@@ -63,6 +63,176 @@
       "source": "/(blog|reset-password)",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/([mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][rR][eE]){/}?",
+      "destination": "/products/modular-operation-theatre",
+      "statusCode": 301
+    },
+    {
+      "source": "/([pP][rR][oO][dD][uU][cC][tT])/([mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][rR][eE]){/}?",
+      "destination": "/products/modular-operation-theatre",
+      "statusCode": 301
+    },
+    {
+      "source": "/([pP][rR][oO][dD][uU][cC][tT])/([mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][rR][eE])/([fF][eE][eE][dD]){/}?",
+      "destination": "/products/modular-operation-theatre",
+      "statusCode": 301
+    },
+    {
+      "source": "/([mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][rR][eE][sS]-[mM][aA][nN][uU][fF][aA][cC][tT][uU][rR][eE][rR][sS]){/}?",
+      "destination": "/products/modular-operation-theatre",
+      "statusCode": 301
+    },
+    {
+      "source": "/([mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][rR][eE][sS]-[mM][aA][nN][uU][fF][aA][cC][tT][uU][rR][eE][rR]){/}?",
+      "destination": "/products/modular-operation-theatre",
+      "statusCode": 301
+    },
+    {
+      "source": "/([mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][rR][eE][sS]){/}?",
+      "destination": "/products/modular-operation-theatre",
+      "statusCode": 301
+    },
+    {
+      "source": "/([hH][oO][sS][pP][iI][tT][aA][lL]-[mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][eE][rR]){/}?",
+      "destination": "/products/modular-operation-theatre",
+      "statusCode": 301
+    },
+    {
+      "source": "/([sS][tT][aA][iI][nN][lL][eE][sS][sS]-[sS][tT][eE][eE][lL]-[mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][eE][rR]){/}?",
+      "destination": "/products/modular-operation-theatre/stainless-steel-modular-ot",
+      "statusCode": 301
+    },
+    {
+      "source": "/([pP][pP][gG][iI]-[mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][eE][rR]){/}?",
+      "destination": "/products/modular-operation-theatre/ppgi-modular-ot",
+      "statusCode": 301
+    },
+    {
+      "source": "/([bB][iI][oO][cC][lL][aA][dD]-[mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][eE][rR]){/}?",
+      "destination": "/products/modular-operation-theatre/bioclad-modular-ot",
+      "statusCode": 301
+    },
+    {
+      "source": "/([sS][eE][mM][iI]-[mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][eE][rR]){/}?",
+      "destination": "/products/modular-operation-theatre/semi-modular-ot",
+      "statusCode": 301
+    },
+    {
+      "source": "/([lL][aA][mM][iI][nN][aA][rR]-[aA][iI][rR]-[fF][lL][oO][wW]){/}?",
+      "destination": "/products/laminar-air-flow",
+      "statusCode": 301
+    },
+    {
+      "source": "/([sS][uU][rR][gG][iI][cC][aA][lL]-[sS][cC][rR][uU][bB]-[sS][iI][nN][kK]-[sS][tT][aA][tT][iI][oO][nN]){/}?",
+      "destination": "/products/surgical-scrub-sink-station",
+      "statusCode": 301
+    },
+    {
+      "source": "/([mM][eE][dD][iI][cC][aA][lL]-[gG][aA][sS]-[pP][iI][pP][eE][lL][iI][nN][eE]){/}?",
+      "destination": "/products/medical-gas-pipeline-system",
+      "statusCode": 301
+    },
+    {
+      "source": "/([mM][aA][nN][iI][fF][oO][lL][dD]-[sS][yY][sS][tT][eE][mM]){/}?",
+      "destination": "/products/manifold-room-system",
+      "statusCode": 301
+    },
+    {
+      "source": "/([aA][rR][eE][aA]-[lL][iI][nN][eE]-[pP][rR][eE][sS][sS][uU][rR][eE]-[aA][lL][aA][rR][mM]){/}?",
+      "destination": "/products/medical-gas-pipeline-system",
+      "statusCode": 301
+    },
+    {
+      "source": "/([mM][eE][dD][iI][cC][aA][lL]-[gG][rR][aA][dD][eE]-[pP][iI][pP][eE]-[aA][nN][dD]-[fF][iI][tT][tT][iI][nN][gG][sS]){/}?",
+      "destination": "/products/medical-gas-pipeline-system",
+      "statusCode": 301
+    },
+    {
+      "source": "/([mM][eE][dD][iI][cC][aA][lL]-[gG][rR][aA][dD][eE]-[pP][iI][pP][eE]-[aA][nN][dD]-[fF][iI][tT][tT][iI][nN][gG][sS]-[mM][aA][nN][uU][fF][aA][cC][tT][uU][rR][eE][rR][sS]){/}?",
+      "destination": "/products/medical-gas-pipeline-system",
+      "statusCode": 301
+    },
+    {
+      "source": "/([aA][iI][rR]-[pP][lL][aA][nN][tT]){/}?",
+      "destination": "/products/medical-gas-pipeline-system",
+      "statusCode": 301
+    },
+    {
+      "source": "/([aA][gG][sS][sS]-[aA][nN][tT][iI]-[gG][aA][sS]-[aA][nN][eE][sS][tT][hH][eE][sS][tT][iI][cC]-[gG][aA][sS]){/}?",
+      "destination": "/products/agss",
+      "statusCode": 301
+    },
+    {
+      "source": "/([cC][sS][sS][dD]-[sS][yY][sS][tT][eE][mM][sS]){/}?",
+      "destination": "/products/cssd-systems",
+      "statusCode": 301
+    },
+    {
+      "source": "/([hH][oO][sS][pP][iI][tT][aA][lL]-[fF][uU][rR][nN][iI][tT][uU][rR][eE]){/}?",
+      "destination": "/products/hospital-furniture",
+      "statusCode": 301
+    },
+    {
+      "source": "/([bB][eE][dD]-[hH][eE][aA][dD]-[pP][aA][nN][eE][lL]){/}?",
+      "destination": "/products/bed-head-panel",
+      "statusCode": 301
+    },
+    {
+      "source": "/([cC][uU][bB][iI][cC][aA][lL]-[cC][uU][rR][tT][aA][iI][nN]-[sS][yY][sS][tT][eE][mM]-[iI][cC][uU]-[tT][rR][aA][cC][kK]-[cC][uU][rR][tT][aA][iI][nN]){/}?",
+      "destination": "/products/cubicle-curtain-system",
+      "statusCode": 301
+    },
+    {
+      "source": "/([aA][bB][oO][uU][tT]-[uU][sS]){/}?",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/([cC][oO][nN][tT][aA][cC][tT]-[uU][sS]-2){/}?",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/([hH][oO][mM][eE]){/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/([sS][hH][oO][pP]){/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/([pP][rR][oO][dD][uU][cC][tT]-[cC][aA][tT][eE][gG][oO][rR][yY])/([uU][nN][cC][aA][tT][eE][gG][oO][rR][iI][zZ][eE][dD]){/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/([rR][eE][sS][oO][uU][rR][cC][eE][sS])/([cC][oO][mM][pP][lL][iI][aA][nN][cC][eE])/(\\$[sS][lL][uU][gG]){/}?",
+      "destination": "/resources/compliance",
+      "statusCode": 301
+    },
+    {
+      "source": "/([rR][eE][sS][oO][uU][rR][cC][eE][sS])/([cC][oO][mM][pP][aA][rR][iI][sS][oO][nN][sS])/(\\$[sS][lL][uU][gG]){/}?",
+      "destination": "/resources/comparisons",
+      "statusCode": 301
+    },
+    {
+      "source": "/([pP][rR][oO][dD][uU][cC][tT][sS])/([mM][oO][dD][uU][lL][aA][rR]-[oO][pP][eE][rR][aA][tT][iI][oO][nN]-[tT][hH][eE][aA][tT][rR][eE])/(\\$[vV][aA][rR][iI][aA][nN][tT]){/}?",
+      "destination": "/products/modular-operation-theatre",
+      "statusCode": 301
+    },
+    {
+      "source": "/([pP][rR][oO][dD][uU][cC][tT][sS])/(\\$[sS][lL][uU][gG]){/}?",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/([bB][lL][oO][gG][sS])/(\\$[sS][lL][uU][gG]){/}?",
+      "destination": "/blogs",
+      "statusCode": 301
     }
   ],
   "rewrites": [

@@ -26,8 +26,19 @@ if (htaccess.includes(BEGIN)) htaccess = htaccess.replace(new RegExp(`${esc(BEGI
 else if (redirects.length) htaccess = htaccess.replace("RewriteRule ^(blog|reset-password|projects)", () => `${block}\nRewriteRule ^(blog|reset-password|projects)`);
 writeFileSync("public/.htaccess", htaccess);
 
+// Old-website addresses (src/lib/legacy-redirects.ts); a dashboard redirect for the same address wins.
+const { legacyRedirects, legacyHtaccessRule, legacyVercelSource } = await import("../src/lib/legacy-redirects");
+const taken = new Set(redirects.map((r) => r.from.toLowerCase()));
+const legacy = Object.entries(legacyRedirects).filter(([from]) => !taken.has(from));
+const L_BEGIN = "# BEGIN old website redirects (generated from src/lib/legacy-redirects.ts)";
+const L_END = "# END old website redirects";
+const legacyBlock = [L_BEGIN, ...legacy.map(([from, to]) => legacyHtaccessRule(from, to, ORIGIN)), L_END].join("\n");
+htaccess = readFileSync("public/.htaccess", "utf8");
+htaccess = htaccess.includes(L_BEGIN) ? htaccess.replace(new RegExp(`${esc(L_BEGIN)}[\\s\\S]*?${esc(L_END)}`), () => legacyBlock) : htaccess.replace("RewriteEngine On\n", () => `RewriteEngine On\n${legacyBlock}\n`);
+writeFileSync("public/.htaccess", htaccess);
+
 const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as { redirects: Record<string, unknown>[] };
 const fixed = vercel.redirects.filter((r) => !("statusCode" in r) || r["source"] === "/products/modular-operation-theatre/hospital-modular-ot");
-const next = [...fixed, ...redirects.map((r) => ({ source: r.from, destination: r.to, statusCode: r.code }))];
+const next = [...fixed, ...legacy.map(([from, to]) => ({ source: legacyVercelSource(from), destination: to, statusCode: 301 })), ...redirects.map((r) => ({ source: r.from, destination: r.to, statusCode: r.code }))];
 if (JSON.stringify(next) !== JSON.stringify(vercel.redirects)) writeFileSync("vercel.json", `${JSON.stringify({ ...vercel, redirects: next }, null, 2)}\n`);
 console.log(paths.length, "pages,", redirects.length, "dashboard redirects");

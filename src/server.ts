@@ -13,6 +13,7 @@ import { hospitalOtPath, hospitalOtDestination } from "./lib/retired-pages";
 import { withSecurityHeaders } from "./lib/security-headers";
 import { activeRedirects } from "./lib/cms/redirects";
 import { staticPaths } from "./lib/static-pages";
+import { legacyRedirect } from "./lib/legacy-redirects";
 
 // Redirects managed in the admin dashboard (same list as public/.htaccess and vercel.json).
 let cmsRedirects: Map<string, { to: string; code: number }> | undefined;
@@ -79,6 +80,12 @@ const siteServer = {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+      // Old-website addresses: one permanent hop to the current page (canonical host in production).
+      const legacy = legacyRedirect(url.pathname);
+      if (legacy) {
+        const live = [CANONICAL_HOST, "unicaremedicalsolutions.com", "secure-care-foundry.lovable.app"].includes(url.hostname);
+        return permanent(live ? `${SITE_ORIGIN}${legacy}` : legacy);
+      }
       // Retire only the published duplicate; leave preview and production rendering untouched.
       // The admin server routes (/api/public/*) stay reachable there for the static live site's dashboard.
       if (url.hostname === "secure-care-foundry.lovable.app" && !url.pathname.startsWith("/api/public/")) {
